@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1260" viewBox="0 0 1040 1260">
+<title>多挡燃油车 · 作图练习</title>
+<rect width="1040" height="1260" fill="#ffffff"/>
+<rect width="1040" height="86" fill="#072938"/>
+<g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="43.00" y="55.00" text-anchor="start" fill="white" font-size="34" font-weight="700">多挡燃油车 · 作图练习</text>
+<text x="994.00" y="53.00" text-anchor="end" fill="#a4e4db" font-size="21" font-weight="400">教学参数   /   同一车辆、同一工况</text>
+<path d="M62.00 123.00 L91.00 123.00" fill="none" stroke="#006f70" stroke-width="5"/>
+<text x="101.00" y="131.00" text-anchor="start" fill="#006f70" font-size="19" font-weight="700">1 挡</text>
+<path d="M159.00 123.00 L188.00 123.00" fill="none" stroke="#4264b6" stroke-width="5"/>
+<text x="198.00" y="131.00" text-anchor="start" fill="#4264b6" font-size="19" font-weight="700">2 挡</text>
+<path d="M256.00 123.00 L285.00 123.00" fill="none" stroke="#985598" stroke-width="5"/>
+<text x="295.00" y="131.00" text-anchor="start" fill="#985598" font-size="19" font-weight="700">3 挡</text>
+<path d="M353.00 123.00 L382.00 123.00" fill="none" stroke="#a86400" stroke-width="5"/>
+<text x="392.00" y="131.00" text-anchor="start" fill="#a86400" font-size="19" font-weight="700">4 挡</text>
+<path d="M450.00 123.00 L479.00 123.00" fill="none" stroke="#007cab" stroke-width="5"/>
+<text x="489.00" y="131.00" text-anchor="start" fill="#007cab" font-size="19" font-weight="700">5 挡</text>
+<path d="M848.00 123.00 L892.00 123.00" fill="none" stroke="#ca3e26" stroke-width="4" stroke-dasharray="10 5"/>
+<text x="902.00" y="131.00" text-anchor="start" fill="#ca3e26" font-size="20" font-weight="400">道路需求</text>
+<text x="44.00" y="186.00" text-anchor="start" fill="#102f46" font-size="25" font-weight="700">01   驱动力与行驶阻力</text>
+<text x="979.00" y="186.00" text-anchor="end" fill="#102f46" font-size="22" font-weight="400">力 / kN</text>
+<path d="M107.00 445.00 L979.00 445.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="94.00" y="452.00" text-anchor="end" fill="#102f46" font-size="19" font-weight="400">0</text>
+<path d="M107.00 398.00 L979.00 398.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="94.00" y="405.00" text-anchor="end" fill="#102f46" font-size="19" font-weight="400">1.5</text>
+<path d="M107.00 351.00 L979.00 351.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="94.00" y="358.00" text-anchor="end" fill="#102f46" font-size="19" font-weight="400">3</text>
+<path d="M107.00 304.00 L979.00 304.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="94.00" y="311.00" text-anchor="end" fill="#102f46" font-size="19" font-weight="400">4.5</text>
+<path d="M107.00 257.00 L979.00 257.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="94.00" y="264.00" text-anchor="end" fill="#102f46" font-size="19" font-weight="400">6</text>
+<path d="M107.00 210.00 L979.00 210.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="94.00" y="217.00" text-anchor="end" fill="#102f46" font-size="19" font-weight="400">7.5</text>
+<path d="M107.00 210.00 L107.00 445.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="107.00" y="472.00" text-anchor="middle" fill="#102f46" font-size="19" font-weight="400">0</text>
+<path d="M216.00 210.00 L216.00 445.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="216.00" y="472.00" text-anchor="middle" fill="#102f46" font-size="19" font-weight="400">25</text>
+<path d="M325.00 210.00 L325.00 445.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="325.00" y="472.00" text-anchor="middle" fill="#102f46" font-size="19" font-weight="400">50</text>
+<path d="M434.00 210.00 L434.00 445.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="434.00" y="472.00" text-anchor="middle" fill="#102f46" font-size="19" font-weight="400">75</text>
+<path d="M543.00 210.00 L543.00 445.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="543.00" y="472.00" text-anchor="middle" fill="#102f46" font-size="19" font-weight="400">100</text>
+<path d="M652.00 210.00 L652.00 445.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="652.00" y="472.00" text-anchor="middle" fill="#102f46" font-size="19" font-weight="400">125</text>
+<path d="M761.00 210.00 L761.00 445.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="761.00" y="472.00" text-anchor="middle" fill="#102f46" font-size="19" font-weight="400">150</text>
+<path d="M870.00 210.00 L870.00 445.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="870.00" y="472.00" text-anchor="middle" fill="#102f46" font-size="19" font-weight="400">175</text>
+<path d="M979.00 210.00 L979.00 445.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="979.00" y="472.00" text-anchor="middle" fill="#102f46" font-size="19" font-weight="400">200</text>
+<path d="M107.00 210.00 L107.00 445.00" fill="none" stroke="#102f46" stroke-width="2"/>
+<path d="M107.00 445.00 L979.00 445.00" fill="none" stroke="#102f46" stroke-width="2"/>
+<text x="44.00" y="526.00" text-anchor="start" fill="#102f46" font-size="25" font-weight="700">02   轮端功率平衡</text>
+<text x="979.00" y="526.00" text-anchor="end" fill="#102f46" font-size="22" font-weight="400">功率 / kW</text>
+<path d="M107.00 785.00 L979.00 785.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="94.00" y="792.00" text-anchor="end" fill="#102f46" font-size="19" font-weight="400">0</text>
+<path d="M107.00 738.00 L979.00 738.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="94.00" y="745.00" text-anchor="end" fill="#102f46" font-size="19" font-weight="400">15</text>
+<path d="M107.00 691.00 L979.00 691.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="94.00" y="698.00" text-anchor="end" fill="#102f46" font-size="19" font-weight="400">30</text>
+<path d="M107.00 644.00 L979.00 644.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="94.00" y="651.00" text-anchor="end" fill="#102f46" font-size="19" font-weight="400">45</text>
+<path d="M107.00 597.00 L979.00 597.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="94.00" y="604.00" text-anchor="end" fill="#102f46" font-size="19" font-weight="400">60</text>
+<path d="M107.00 550.00 L979.00 550.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="94.00" y="557.00" text-anchor="end" fill="#102f46" font-size="19" font-weight="400">75</text>
+<path d="M107.00 550.00 L107.00 785.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="107.00" y="812.00" text-anchor="middle" fill="#102f46" font-size="19" font-weight="400">0</text>
+<path d="M216.00 550.00 L216.00 785.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="216.00" y="812.00" text-anchor="middle" fill="#102f46" font-size="19" font-weight="400">25</text>
+<path d="M325.00 550.00 L325.00 785.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="325.00" y="812.00" text-anchor="middle" fill="#102f46" font-size="19" font-weight="400">50</text>
+<path d="M434.00 550.00 L434.00 785.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="434.00" y="812.00" text-anchor="middle" fill="#102f46" font-size="19" font-weight="400">75</text>
+<path d="M543.00 550.00 L543.00 785.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="543.00" y="812.00" text-anchor="middle" fill="#102f46" font-size="19" font-weight="400">100</text>
+<path d="M652.00 550.00 L652.00 785.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="652.00" y="812.00" text-anchor="middle" fill="#102f46" font-size="19" font-weight="400">125</text>
+<path d="M761.00 550.00 L761.00 785.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="761.00" y="812.00" text-anchor="middle" fill="#102f46" font-size="19" font-weight="400">150</text>
+<path d="M870.00 550.00 L870.00 785.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="870.00" y="812.00" text-anchor="middle" fill="#102f46" font-size="19" font-weight="400">175</text>
+<path d="M979.00 550.00 L979.00 785.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="979.00" y="812.00" text-anchor="middle" fill="#102f46" font-size="19" font-weight="400">200</text>
+<path d="M107.00 550.00 L107.00 785.00" fill="none" stroke="#102f46" stroke-width="2"/>
+<path d="M107.00 785.00 L979.00 785.00" fill="none" stroke="#102f46" stroke-width="2"/>
+<text x="44.00" y="866.00" text-anchor="start" fill="#102f46" font-size="25" font-weight="700">03   动力因数与道路阻力系数</text>
+<text x="979.00" y="866.00" text-anchor="end" fill="#102f46" font-size="22" font-weight="400">D 与 ψ（无量纲）</text>
+<path d="M107.00 1125.00 L979.00 1125.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="94.00" y="1132.00" text-anchor="end" fill="#102f46" font-size="19" font-weight="400">-0.08</text>
+<path d="M107.00 1091.43 L979.00 1091.43" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="94.00" y="1098.43" text-anchor="end" fill="#102f46" font-size="19" font-weight="400">0</text>
+<path d="M107.00 1057.86 L979.00 1057.86" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="94.00" y="1064.86" text-anchor="end" fill="#102f46" font-size="19" font-weight="400">0.08</text>
+<path d="M107.00 1024.29 L979.00 1024.29" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="94.00" y="1031.29" text-anchor="end" fill="#102f46" font-size="19" font-weight="400">0.16</text>
+<path d="M107.00 990.71 L979.00 990.71" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="94.00" y="997.71" text-anchor="end" fill="#102f46" font-size="19" font-weight="400">0.24</text>
+<path d="M107.00 957.14 L979.00 957.14" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="94.00" y="964.14" text-anchor="end" fill="#102f46" font-size="19" font-weight="400">0.32</text>
+<path d="M107.00 923.57 L979.00 923.57" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="94.00" y="930.57" text-anchor="end" fill="#102f46" font-size="19" font-weight="400">0.4</text>
+<path d="M107.00 890.00 L979.00 890.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="94.00" y="897.00" text-anchor="end" fill="#102f46" font-size="19" font-weight="400">0.48</text>
+<path d="M107.00 890.00 L107.00 1125.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="107.00" y="1152.00" text-anchor="middle" fill="#102f46" font-size="19" font-weight="400">0</text>
+<path d="M216.00 890.00 L216.00 1125.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="216.00" y="1152.00" text-anchor="middle" fill="#102f46" font-size="19" font-weight="400">25</text>
+<path d="M325.00 890.00 L325.00 1125.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="325.00" y="1152.00" text-anchor="middle" fill="#102f46" font-size="19" font-weight="400">50</text>
+<path d="M434.00 890.00 L434.00 1125.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="434.00" y="1152.00" text-anchor="middle" fill="#102f46" font-size="19" font-weight="400">75</text>
+<path d="M543.00 890.00 L543.00 1125.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="543.00" y="1152.00" text-anchor="middle" fill="#102f46" font-size="19" font-weight="400">100</text>
+<path d="M652.00 890.00 L652.00 1125.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="652.00" y="1152.00" text-anchor="middle" fill="#102f46" font-size="19" font-weight="400">125</text>
+<path d="M761.00 890.00 L761.00 1125.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="761.00" y="1152.00" text-anchor="middle" fill="#102f46" font-size="19" font-weight="400">150</text>
+<path d="M870.00 890.00 L870.00 1125.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="870.00" y="1152.00" text-anchor="middle" fill="#102f46" font-size="19" font-weight="400">175</text>
+<path d="M979.00 890.00 L979.00 1125.00" fill="none" stroke="#d6e2e7" stroke-width="1.5"/>
+<text x="979.00" y="1152.00" text-anchor="middle" fill="#102f46" font-size="19" font-weight="400">200</text>
+<path d="M107.00 890.00 L107.00 1125.00" fill="none" stroke="#102f46" stroke-width="2"/>
+<path d="M107.00 1091.43 L979.00 1091.43" fill="none" stroke="#102f46" stroke-width="2"/>
+<text x="533.00" y="1191.00" text-anchor="middle" fill="#102f46" font-size="23" font-weight="400">车速 U / (km/h)</text>
+<text x="533.00" y="1235.00" text-anchor="middle" fill="#14645f" font-size="21" font-weight="400">逐挡标出有效转速区间，画道路需求，判断平衡点与转速边界。</text>
+</g></svg>

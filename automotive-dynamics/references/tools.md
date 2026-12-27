@@ -23,11 +23,28 @@ python scripts/knowledge.py grade Q4-02 3 2 3
 - 公开版可直接检索页签、讲义与题目。只有自备同版原件时才能查整页，--ocr 还需本地的原页索引。脚本从当前目录或项目 Skill 向上找，另可 `--root "含老版本PPT的目录"`。原页命令示例为 `python scripts/knowledge.py source-page 4B:23 --out 临时题图.png --root 课程根目录`。查原图需要 pypdfium2 与 Pillow，指定新 PNG 路径，核实文件指纹后才提取。若无原件，页签只可定位，不能假装读过该页图文。学生端看随堂原题时用题图，讲评在答后单独出。
 - `database/course.json` 含 chapters、docs、pages、cards、quiz、problems，没 Python 时按编号读取。随堂选择题无公布答案，讲评按读图独立推理。多选题有歧义时逐个辨析选项并说明假设。不要据练习量声称考试频率。
 
+## 按笔记复习和作图
+
+材料顺序、推导与出题入口见[轮胎、驱动与制动复习](longitudinal-review.md)。数据库 notes 存放图序与原课件页、知识卡、自拟题的关系。图序区分 A 与 B，A01、A02 分别为封面与提纲，没有对应 PDF 页。--student 默认只显示一问，--limit 可多取。
+
+```text
+python scripts/knowledge.py notes B --chapter 4
+python scripts/knowledge.py notes A02 --student --limit 10
+python scripts/knowledge.py notes B20 --follow
+python scripts/balance.py --example ev --out 电车三图
+python scripts/balance.py --config 电车三图/vehicle.json --student --out 电车底图
+```
+
 ## 复算示例
 
 每一行参数都是示例。先运行 `python scripts/calc.py 子命令 --help` 核单位。除特别标注，均为 m、s、kg、N、rad 的 SI 单位。几何距离 a、b 均取正。未验项目另行核算。
 
 ```text
+python scripts/calc.py inertia 1200 0.3 4 0.25 12 0.90 3300 300
+python scripts/calc.py reserve 72 1800 120 15000 0.012 0.90
+python scripts/calc.py evpoint 30 7 0.30 0.90 160 1500 6000 3000
+python scripts/calc.py evcase
+python scripts/calc.py mfdd 72 18 13 38
 python scripts/calc.py slip 18 48 0.30
 python scripts/calc.py circle 4000 0.8 1920 --fy 2700
 python scripts/calc.py drive 1500 20 0.012 0.60 1.2 120 8 0.9 0.30
@@ -44,6 +61,7 @@ python scripts/calc.py ride 300 40 18000 180000
 python scripts/calc.py response 300 40 18000 180000 1500 2 0.01
 ```
 
+- reserve、evpoint、mfdd 的速度都用 km/h。inertia 用理论轮边力与总速比。evcase 只复核课件实例一。evpoint 超过最高转速时不返回虚构的轮力。MFDD 的起止行程都是同一起点下的读数，单位 m。
 - brake 的 z 为正减速度除以 g。未给质量仅列轴荷占比，添加 `--m 1500 --g 9.81` 后才给绝对轴荷。limit 表示最先达到的边界。feasible 指令按不超过附着上限含等号判断。stop 分开给近似值、线性建压积分值和含反应的停车距离。
 - steer 使用正的整轴刚度幅值。输入带符号负斜率时先取相反数，保持物理方向一致。正前轮转角为左转，角度用 rad。roll 的 LTR_demand 为刚体模型外推需求，超过接地边界时停止对真实轮荷的推断。
 - ride 求无阻尼主频率。response 是有阻尼稳态简谐响应，amp 为位移峰值。随机路谱不能当作单频峰值。

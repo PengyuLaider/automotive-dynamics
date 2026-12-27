@@ -227,4 +227,109 @@ class CourseFigures(unittest.TestCase):
                 self.assertIn(step,key)
                 self.assertNotIn(step,student)
 
+class LongitudinalReview(unittest.TestCase):
+    def test_note_index(self):
+        refs=DATA['notes']
+        self.assertEqual(len(refs),35)
+        self.assertEqual(sum(bool(t['ref']) for t in refs.values()),33)
+        for note in refs.values():
+            for page in note['ref'].split(',') if note['ref'] else []:self.assertIn(page,DATA['pages'])
+            for cid in note['cards']:self.assertIn(cid,DATA['cards'])
+            for qid in note['problems']:self.assertIn(qid,DATA['problems'])
+        self.assertIn('K3-22',cli('knowledge.py','notes','B05'))
+        self.assertIn('4A:23',cli('knowledge.py','notes','B18'))
+        self.assertIn('K3-19',cli('knowledge.py','search','一档加速能力一定比二档强吗','--limit','1'))
+        cli('knowledge.py','notes','A99',fail=True)
+
+    def test_notes_without_answers(self):
+        s=cli('knowledge.py','notes','A02','--student','--limit','10')
+        self.assertEqual(len(s.strip().splitlines()),10)
+        for key in DATA['notes']['A02']['cards']:
+            self.assertIn(DATA['cards'][key]['q'],s)
+            self.assertNotIn(DATA['cards'][key]['answer'],s)
+        follow=cli('knowledge.py','notes','B18','--follow-only','--student')
+        self.assertIn(DATA['cards']['K4-16']['follow'],follow)
+        self.assertNotIn(DATA['cards']['K4-16']['key'],follow)
+
+    def test_mfdd_and_braking(self):
+        self.assertAlmostEqual(c.mfdd(72,18,13,38)['mfdd_m_s2'],7.5)
+        self.assertAlmostEqual(c.mfdd(72,18,0,25)['mfdd_m_s2'],7.5)
+        for args in ((72,18,8,8),(70,80,0,40),(80,-5,2,18)):
+            with self.assertRaises(ValueError):c.mfdd(*args)
+        self.assertEqual(c.brake(1.2,1.6,.56,4.7/7,.5,.5)['limit'],'同步')
+
+    def test_inertia_counterexample(self):
+        a,b=[c.inertia(1200,.30,4,.25,i,.90,f,300) for i,f in [(12,3300),(6,2900)]]
+        self.assertGreater(a['reserve_N'],b['reserve_N'])
+        self.assertLess(a['ax_m_s2'],b['ax_m_s2'])
+        self.assertAlmostEqual(a['delta_engine'],4*b['delta_engine'])
+        self.assertAlmostEqual(b['ax_m_s2'],1.94837635,7)
+
+    def test_ev_recalculation(self):
+        v=c.evcase()
+        self.assertAlmostEqual(v['shaft_by_power_kW'],v['shaft_by_force_kW'])
+        self.assertAlmostEqual(v['shaft_by_force_kW'],20.37835338,7)
+        self.assertGreater(v['wheel_kW'],v['printed_highway_kW'])
+        self.assertAlmostEqual(v['end_100_in_20_kW'],39.87263283,7)
+        self.assertAlmostEqual(v['slope_rounded_N'],2672.863915,5)
+        self.assertFalse(v['speed_ratio_bounds']['overlap'])
+        self.assertFalse(v['slope_point_ratio_5_6']['meets_speed_force'])
+        self.assertIsNone(c.evpoint(120,5.6,.287,.92,127.3,1500,6000,562.44)['force_N'])
+        self.assertAlmostEqual(c.evpoint(30,7,.30,.9,160,1500,6000,3000)['force_N'],2714.4)
+        self.assertEqual(c.evpoint(0,7,.30,.9,160,1500,6000,3000)['torque_Nm'],160)
+        with self.assertRaises(ValueError):c.evpoint(10,7,.30,.9,160,6500,6000,20)
+
+    def test_three_views(self):
+        from balance import EXAMPLES,sample,diagram
+        for mode,cfg in EXAMPLES.items():
+            curves,road=sample(cfg)
+            self.assertEqual(len(curves),len(cfg['ratios']))
+            svg=ET.fromstring(diagram(cfg))
+            labels=[t.text for t in svg.findall('.//{*}text')]
+            self.assertNotIn('0 挡',labels)
+            self.assertIn(str(len(curves))+' 挡',labels)
+            self.assertAlmostEqual(road[0]['psi'],.012)
+            for row in (r for section in curves for r in section):
+                df=row['force_margin_N']
+                self.assertAlmostEqual(df/14715,row['D_margin'])
+                self.assertAlmostEqual(df*row['speed_kmh']/3600,row['wheel_margin_kW'])
+                self.assertAlmostEqual(row['wheel_supply_kW']-row['wheel_need_kW'],row['wheel_margin_kW'])
+            if mode=='ice':
+                zeros=[r for r in curves[-1] if abs(r['force_margin_N'])<1e-5]
+                self.assertEqual(len(zeros),1)
+                self.assertAlmostEqual(zeros[0]['speed_kmh'],184.6904,4)
+            else:
+                self.assertGreater(curves[0][-1]['force_margin_N'],800)
+                self.assertAlmostEqual(curves[0][-1]['speed_kmh'],127.2375)
+        with self.assertRaises(ValueError):sample(dict(EXAMPLES['ice'],ratios=[1,2]))
+        with self.assertRaises(ValueError):sample(dict(EXAMPLES['ev'],efficiency=0))
+
+    def test_three_view_export(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t=Path(tmp)
+            cli('balance.py','--example','ice','--out',str(t/'full'))
+            src=t/'full'/'vehicle.json'
+            cli('balance.py','--config',str(src),'--out',str(t/'plain'),'--student')
+            self.assertEqual(sorted(p.name for p in (t/'plain').iterdir()),['blank.svg','vehicle.json'])
+            self.assertFalse(ET.parse(t/'plain'/'blank.svg').findall('.//{*}polyline'))
+            self.assertNotIn('184.69',(t/'plain'/'blank.svg').read_text('utf8'))
+            cli('balance.py','--out',str(t/'plain'),fail=True)
+
+    @unittest.skipUnless(importlib.util.find_spec('docx'),'未装可选依赖 python-docx')
+    def test_ten_new_questions(self):
+        ids=['Q2-06']+['Q3-%02d'%q for q in range(6,11)]+['Q4-%02d'%q for q in range(6,10)]
+        with tempfile.TemporaryDirectory() as tmp:
+            items=get_items(ids)
+            outputs=export(items,tmp,'专题',docx=True)
+            self.assertIn('满分 100 分',outputs[0].read_text('utf8'))
+            for f in [outputs[1],outputs[3]]:
+                with zipfile.ZipFile(f) as z:
+                    root=ET.fromstring(z.read('word/document.xml'))
+                    teacher=f==outputs[3]
+                    self.assertEqual(len(root.findall('.//{*}oMath')),9 if teacher else 0)
+                    text=''.join(root.itertext())
+                    for key,v in items:
+                        for mark,step in v['rubric']:
+                            self.assertEqual(step in text,teacher)
+
 if __name__=='__main__':unittest.main(verbosity=2)

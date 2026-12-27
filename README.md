@@ -7,6 +7,8 @@
 
 [开始使用](#开始使用) · [六章导读](docs/course-guide.md) · [六道图解例题](docs/worked-examples.md) · [18 组补图练习](automotive-dynamics/references/figures.md) · [原创题册](automotive-dynamics/references/practice.md) · [分步解答](automotive-dynamics/references/answers.md) · [逐页主题](docs/page-index.md)
 
+**新专题**　[轮胎、驱动与制动的看图复习](automotive-dynamics/references/longitudinal-review.md)把两篇复习笔记的 33 张课件图与课程物理页逐一对应，补入 15 张知识卡、10 道新题和 5 个复算命令。[油车与电车三图](#动力性三图) · [100 分专题题面](docs/assignments/review-worksheet.md) · [参考答案与分步评分](docs/assignments/review-key.md)
+
 ## 开始使用
 
 **直接读资料**　从下面的六章讲义选一个问题，先做[抽背与追问](docs/recall.md)，再对照[常见错解](automotive-dynamics/references/tutoring.md)。阅读和下载作业样例无需安装软件。
@@ -31,6 +33,21 @@
 
 [看完整推导与复算](docs/worked-examples.md#制动时哪一轴先到极限) · [下载无答案底图](automotive-dynamics/assets/exam/F4-02.svg) · [查制动讲义](automotive-dynamics/references/chapters/4.md)
 
+## 动力性三图
+
+**五挡车的转速允许它跑到 194.39 km/h，为什么图上只能读到约 184.69 km/h？** 在这组教学参数下，五挡的轮边力先与阻力相等。对照黑点所在车速，轮端功率余量和动力因数余量也同时归零。
+
+![五挡燃油车在同一速度轴上的力、功率与动力因数曲线](docs/labs/ice/balance.svg)
+
+换到另一组电机参数，电动车在 127.24 km/h 时仍有约 869 N 轮力余量，但已达最高转速。可以先下载底图，用相同参数作图，再打开解析核对结果。
+
+| 教学工况 | 题给参数 | 补图 | 解析 | 逐点数据 |
+| --- | --- | --- | --- | --- |
+| 多挡燃油车 | [转矩曲线与五个速比](docs/labs/ice/vehicle.json) | [学生底图](docs/labs/ice/blank.svg) | [三图对照](docs/labs/ice/balance.svg) | [CSV](docs/labs/ice/points.csv) |
+| 单挡电动车 | [电机工作区与速比](docs/labs/ev/vehicle.json) | [学生底图](docs/labs/ev/blank.svg) | [三图对照](docs/labs/ev/balance.svg) | [CSV](docs/labs/ev/points.csv) |
+
+**另一道课件例题的复算**　3B 第 20 页按 120 km/h、562.44 N 和传动效率 0.92 求得的电机轴功率约为 20.38 kW，与该页所列 13.52 kW 有差异。可用 `python scripts/calc.py evcase` 复核力与功率两种算法，再看[电机匹配的完整复算](automotive-dynamics/references/longitudinal-review.md)。
+
 ## 六章课程
 
 | 章节讲义 | 做题时先问自己 | 图解例题 |
@@ -42,11 +59,11 @@
 | [六　汽车侧倾动力学](automotive-dynamics/references/chapters/6.md) | 侧滑与车轮离地，哪个门槛先到？ | [载荷转移](docs/worked-examples.md#侧滑与离地的先后) |
 | [七　乘载动力学](automotive-dynamics/references/chapters/7.md) | 释放车轮自由度，固有频率如何改变？ | [双质量系统](docs/worked-examples.md#偏频与两阶主频率) |
 
-每章讲义都配有解析图、空白坐标底图与作图条件。学完可用 [75 个主问和 75 个追问](docs/recall.md) 检查掌握情况。遇到 β、K、侧偏刚度等重名或正负号容易混淆的记号，查[符号与单位](automotive-dynamics/references/symbols.md)。
+每章讲义都配有解析图、空白坐标底图与作图条件。学完可用 [90 个主问和 90 个追问](docs/recall.md) 检查掌握情况。遇到 β、K、侧偏刚度等重名或正负号容易混淆的记号，查[符号与单位](automotive-dynamics/references/symbols.md)。
 
 ## 作业与讲评
 
-[30 道原创题](automotive-dynamics/references/practice.md)按每章 5 题编排，配 [90 个评分项](automotive-dynamics/references/answers.md)。下列综合作业从驱动、制动、操纵三章各选一题。学生卷与参考解分开，Word 答案里的分式可以编辑。
+[40 道原创题](automotive-dynamics/references/practice.md)按章编排，配 [120 个评分项](automotive-dynamics/references/answers.md)。下列综合作业从驱动、制动、操纵三章各选一题。学生卷与参考解分开，Word 答案里的分式可以编辑。
 
 | 30 分综合作业 | 直接阅读 | 编辑与打印 |
 | --- | --- | --- |
@@ -69,9 +86,9 @@
 
 ## 查阅数据库
 
-[课程数据库](automotive-dynamics/database/course.json)收录 75 张知识卡、49 条随堂题定位和讲评、30 道原创题及 389 个页面主题。K 代表知识卡，S 对应随堂题所在页，Q 代表原创题，F 对应配套图。可按章节、关键词、符号或题号检索。
+[课程数据库](automotive-dynamics/database/course.json)收录 90 张知识卡、49 条随堂题定位和讲评、40 道原创题及 389 个页面主题。K 代表知识卡，S 对应随堂题所在页，Q 代表原创题，F 对应配套图。可按章节、关键词、符号或题号检索。
 
-以下命令从仓库根目录开始。Python 3.10 及以上即可运行检索、14 类复算、曲线绘制、仿真与 Markdown 出题。Word 导出另需 `python-docx`。脚本的其他选项和单位见[工具手册](automotive-dynamics/references/tools.md)。
+以下命令从仓库根目录开始。Python 3.10 及以上即可运行检索、19 类复算、曲线绘制、仿真与 Markdown 出题。Word 导出另需 `python-docx`。脚本的其他选项和单位见[工具手册](automotive-dynamics/references/tools.md)。
 
 ```bash
 cd automotive-dynamics
@@ -79,6 +96,12 @@ python scripts/knowledge.py search "利用附着系数"
 python scripts/knowledge.py get K5-03 --follow
 python scripts/knowledge.py review --section 5.3 --student
 python scripts/knowledge.py symbols β
+python scripts/knowledge.py notes B05
+python scripts/knowledge.py notes A02 --student --limit 10
+python scripts/calc.py evcase
+python scripts/calc.py mfdd 72 18 13 38
+python scripts/balance.py --example ice --out ice-test
+python scripts/balance.py --example ev --out ev-test
 python scripts/calc.py brake 1.2 1.6 0.56 0.65 0.5 0.5
 python scripts/figures.py --id F4-02 --student --out blank-brake
 python scripts/work.py --ids Q3-02 Q4-01 Q5-02 --out homework
@@ -93,6 +116,6 @@ python tests/test_skill.py
 
 本项目依据《汽车动力学》第二至七章课程材料及利用附着专题整理，合计 13 份、389 页。讲义、图、练习和推导可直接使用。随堂题只收录主题、来源页和独立讲评，未取得官方答案。第一章、历年试卷、原课件、课件截图及识别全文未收入。
 
-有同版原件时，可按[分册索引](docs/page-index.md)核对文件名和 PDF 物理页，再用 `source-status` 校验版本。提取指定页需本地安装 `pypdfium2` 和 `Pillow`。第三章的速比边界与第五章的复极点算例均在讲义中区分了材料表述和复算结果。
+有同版原件时，可按[分册索引](docs/page-index.md)核对文件名和 PDF 物理页，再用 `source-status` 校验版本。提取指定页需本地安装 `pypdfium2` 和 `Pillow`。第三章的高速功率、速比边界与第五章的复极点算例均在讲义中区分了材料表述和复算结果。
 
 [课程智能体](AGENTS.md) · [Skill 入口](automotive-dynamics/SKILL.md) · [工具源码](automotive-dynamics/scripts) · [回归测试](automotive-dynamics/tests/test_skill.py)

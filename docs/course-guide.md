@@ -6,7 +6,7 @@
 
 ## 地面轮胎力学
 
-[12 张知识卡与 8 条随堂讲评](../automotive-dynamics/references/chapters/2.md) · [附着圆练习](../automotive-dynamics/assets/exam/F2-02.svg)
+[13 张知识卡与 8 条随堂讲评](../automotive-dynamics/references/chapters/2.md) · [附着圆练习](../automotive-dynamics/assets/exam/F2-02.svg)
 
 先说清研究对象。轮心约束、轮胎对地的作用和地面对轮胎的反作用不能随手代换。再看轮缘速度与轮心速度，验证静止、纯滚动和抱死三个极端。K2-05 处理正负号，K2-07 处理每度与每弧度，K2-10 处理同时制动和转弯。
 
@@ -14,7 +14,7 @@
 
 ## 汽车驱动动力学
 
-[14 张知识卡与 8 条随堂讲评](../automotive-dynamics/references/chapters/3.md) · [传动比练习](../automotive-dynamics/assets/exam/F3-02.svg)
+[23 张知识卡与 8 条随堂讲评](../automotive-dynamics/references/chapters/3.md) · [传动比练习](../automotive-dynamics/assets/exam/F3-02.svg)
 
 从驱动源转矩沿传动系算到轮边，逐项减去滚阻、风阻和坡阻。加速时考虑旋转惯量，匀速时用功率再算一遍。看 K3-12 时，把爬坡和极速各自允许的传动比区间先画在同一条数轴上。算能耗时，先给每一笔电量标明方向和测量端。
 
@@ -22,7 +22,7 @@
 
 ## 汽车制动动力学
 
-[13 张知识卡与 10 条随堂讲评](../automotive-dynamics/references/chapters/4.md) · [利用附着练习](../automotive-dynamics/assets/exam/F4-02.svg)
+[18 张知识卡与 10 条随堂讲评](../automotive-dynamics/references/chapters/4.md) · [利用附着练习](../automotive-dynamics/assets/exam/F4-02.svg)
 
 先按 K4-02 求动态轴荷。给定制动强度时，逐轴求需求再比较可用附着。给定路面时，分别解出两轴达到极限的强度。画完 K4-05 的需求曲线，再回到 K4-04 看首个交点之后实际地面力的变化。
 
@@ -58,4 +58,4 @@
 - **电驱与回收**　把电机、电池和轮胎三个限制换算到轮边再取允许回收量。摩擦制动补足目标，最后回到电池端核能量。
 - **不平路上的制动**　先看轮胎法向载荷时程，再看瞬时制动需求。某时刻的最小轮荷不能直接由全段均方根推得。
 
-[12 个错解诊断](../automotive-dynamics/references/tutoring.md) · [37 组符号与单位](../automotive-dynamics/references/symbols.md) · [作业与报告写法](../automotive-dynamics/references/assignments.md)
+[12 个错解诊断](../automotive-dynamics/references/tutoring.md) · [41 组符号与单位](../automotive-dynamics/references/symbols.md) · [作业与报告写法](../automotive-dynamics/references/assignments.md)

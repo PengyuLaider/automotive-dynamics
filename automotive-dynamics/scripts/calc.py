@@ -102,7 +102,82 @@ def response(ms,mu,k,kt,c,freq,amp,g=9.81):
     check(abs(det)>1e-12*k*kt,'接近无阻尼共振，不能给有限稳态幅值。')
     z2=amp*D*kt/det;z1=amp*(ms*s*s+D)*kt/det
     return dict(body_m=abs(z2),wheel_m=abs(z1),acc_m_s2=abs(s*s*z2),stroke_m=abs(z2-z1),dynamic_ratio=abs(kt*(z1-amp))/((ms+mu)*g))
-MODES=(slip,circle,drive,gearing,energy,brake,stop,blend,steer,poles,roll,bar,ride,response)
+def inertia(m,r,wheel_j,engine_j,ratio,eta,force,load):
+    """3A:24–25 质量 kg、半径 m、全部车轮和发动机惯量 kg·m²、总速比、效率、理论驱动力和行驶阻力 N。"""
+    positive(m,r,ratio,eta)
+    frac(eta)
+    check(min(wheel_j,engine_j,force)>=0,'惯量与正向驱动力应为非负数。')
+    dw=wheel_j/(m*r*r)
+    de=engine_j*ratio**2*eta/(m*r*r)
+    delta=1+dw+de
+    return dict(delta_wheels=dw,delta_engine=de,delta=delta,equivalent_kg=delta*m,
+                reserve_N=force-load,ax_m_s2=(force-load)/(delta*m))
+
+def reserve(speed,ft,fw,weight,psi,eta,delta=1,g=9.81):
+    """3A:23–27 车速 km/h、轮边驱动力 N、空气阻力 N、车重 N、道路阻力系数、效率。正向传动，未验附着。"""
+    positive(weight,eta,g)
+    frac(eta)
+    check(min(speed,ft,fw)>=0 and delta>=1,'车速、力的大小非负，δ 不小于 1。')
+    fd=weight*psi+fw
+    df=ft-fd
+    dp=df*speed/3600
+    D=(ft-fw)/weight
+    return dict(road_N=weight*psi,total_resistance_N=fd,force_margin_N=df,
+                wheel_supply_kW=ft*speed/3600,wheel_need_kW=fd*speed/3600,
+                wheel_margin_kW=dp,shaft_margin_kW=dp/eta if fd>=0 else None,
+                D=D,psi=psi,D_margin=D-psi,ax_m_s2=df*g/(weight*delta))
+
+def mfdd(vb,ve,sb,se):
+    """4A:23 题定区段起、止车速 km/h，起、止行程读数 m。按距离平均，减速度取正。"""
+    check(vb>ve>=0 and se>sb,'起始速度应高于结束速度，区段长度须为正。')
+    return dict(distance_m=se-sb,mfdd_m_s2=(vb**2-ve**2)/(25.92*(se-sb)))
+
+def evpoint(speed,ratio,r,eta,torque,base_rpm,max_rpm,required):
+    """3B:16–23 车速 km/h、总速比、半径 m、效率、平台转矩 N·m、基速与最高转速 r/min、轮力需求 N。"""
+    positive(ratio,r,eta,torque,base_rpm,max_rpm)
+    frac(eta)
+    check(speed>=0 and required>=0 and base_rpm<=max_rpm,'检查车速、需求和基速范围。')
+    n=speed*ratio/(.377*r)
+    ok=n<=max_rpm*(1+1e-12)
+    t=torque*min(1,base_rpm/n if n else 1) if ok else None
+    ft=t*ratio*eta/r if ok else None
+    return dict(rpm=n,top_kmh=.377*r*max_rpm/ratio,
+                region='转速超限' if not ok else '恒转矩' if n<=base_rpm else '恒功率',
+                torque_Nm=t,force_N=ft,force_margin_N=ft-required if ok else None,
+                meets_speed_force=ok and ft+1e-9>=required)
+
+def evcase():
+    """3B:19–23 复核实例一。按图中风阻系数及坡角取整值，功率 kW。计算口径与选型结论分开。"""
+    G=1200*9.8
+    f=.015
+    cda=.30*1.89
+    eta=.92
+    u=120
+    air=lambda v:cda*v**2/21.15
+    total=G*f+air(u)
+    # 1. 力乘速度。2. 各阻力项消耗的功率分别相加。
+    p=total*u/(3600*eta)
+    direct=(G*f*u/3600+cda*u**3/76140)/eta
+    slope=G*(f*.98+.196)+air(15)+1.05*1200*.15
+    exact=G*(f+.2)/math.hypot(1,.2)+air(15)+1.05*1200*.15
+    climb=slope*15/(3600*eta)
+    def endpoint(v,t):
+        acc=v*(1-((t-.1)/t)**.5)/.36
+        return (G*f+air(v)+1.05*1200*acc)*v/(3600*eta)
+    # 低速平台与最高转速处转矩分别按图取 127.3 和 31.8，不假设图中的两条包络相同。
+    bounds=gearing(6000,.287,120,round(slope,1),127.3,eta)
+    return dict(printed_highway_kW=13.52,resistance_N=total,wheel_kW=total*u/3600,
+                shaft_by_force_kW=p,shaft_by_power_kW=direct,
+                slope_rounded_N=slope,slope_exact_N=exact,climb_kW=climb,
+                rated_with_example_factor_kW=1.5*max(p,climb),
+                end_50_in_8_kW=endpoint(50,8),end_100_in_20_kW=endpoint(100,20),
+                speed_ratio_bounds=bounds,
+                rpm_at_120_ratio_5_6=120*5.6/(.377*.287),
+                force_at_6000_ratio_5_4_N=31.8*5.4*eta/.287,
+                slope_point_ratio_5_6=evpoint(15,5.6,.287,eta,127.3,1500,6000,slope),
+                note='按例题条件核查，末段拟合不能单独证明整段加速时间。')
+
+MODES=(slip,circle,drive,gearing,energy,brake,stop,blend,steer,poles,roll,bar,ride,response,inertia,reserve,mfdd,evpoint,evcase)
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(required=True)
     for fn in MODES:

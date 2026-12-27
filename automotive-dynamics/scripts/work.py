@@ -8,6 +8,17 @@ FORMULAS={'K2-02':['fR','e','rw'],'K3-04':['Ft','T i η','r'],'K3-05':['Fw','ρ 
  'K4-10':['ω̇','Fx r − Tb','Iw'],'K5-03':['K','m (b/Cf − a/Cr)','L²'],
  'K5-06':['r','u δ','L (1 + K u²)'],'K5-11':['ζ','−Re(λ)','|λ|'],
  'K6-02':['Kφ','kw B²','2'],'K6-05':['ΔF','Mφ','B'],'K7-03':['Z₂ / Z₁','K','K − m₂ ω²']}
+FORMULAS.update({
+ 'K3-16':['U','0.377 r n','i'],
+ 'K3-19':['a','Ft − F阻','δ m'],
+ 'K3-20':['D','Ft − Fw','G'],
+ 'K3-21':['n','U i','0.377 r'],
+ 'K3-22':['P轴','F需 U','3600 η'],
+ 'K4-14':['β同步','X','X + Y'],
+ 'K4-16':['MFDD','Vb² − Ve²','25.92 (se − sb)'],
+ 'K4-17':['Kef','Tμ','F推 r效'],
+ 'K4-18':['Mz','B (BL − BR)','2']
+})
 def get_items(ids=None,file=None,student=False):
     if file:
         user=json.loads(Path(file).read_text('utf-8-sig'))

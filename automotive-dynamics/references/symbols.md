@@ -20,6 +20,8 @@ i ig i0 | 坡度或机械传动比，先看定义 | 1 | [K3-05](chapters/3.md)
 δ | 旋转质量换算系数 | 1 | [K3-06](chapters/3.md)
 CdA ρ | 空气阻力系数乘迎风面积、空气密度 | m²，kg/m³ | [K3-05](chapters/3.md)
 SOC | 电池荷电状态，非可用能量本身 | 1 或 % | [K3-10](chapters/3.md)
+ψ | 道路阻力系数，含滚阻与坡阻 | 1 | [K3-18](chapters/3.md)
+ΔP P余 | 后备功率，标明轴端或轮端 | kW | [K3-20](chapters/3.md)
 
 ## 第 4 章　汽车制动动力学
 
@@ -32,6 +34,8 @@ z | 制动减速度大小与 g 之比 | 1 | [K4-02](chapters/4.md)
 E | 制动效率 | 1 | [K4-06](chapters/4.md)
 ABS | 防抱死制动系统 | 系统 | [K4-10](chapters/4.md)
 EBD | 电子制动力分配 | 功能 | [K4-11](chapters/4.md)
+MFDD | 充分制动区间的距离平均减速度大小 | m/s² | [K4-16](chapters/4.md)
+Kef K效 | 制动器效能因数 | 1 | [K4-17](chapters/4.md)
 
 ## 第 5 章　汽车操纵动力学
 

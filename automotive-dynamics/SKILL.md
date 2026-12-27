@@ -18,6 +18,12 @@ description: 车辆工程研究生《汽车动力学》课程助手。用第二�
 
 手工查阅可用[符号与单位](references/symbols.md)、[学生题册](references/practice.md)和[分步解答](references/answers.md)。
 
+## 两篇笔记与纵向动力学专题
+
+查缺补漏、按图复习、比较一二挡加速、画动力性三图、电机选型、制动效能与侧滑辨析时，读[轮胎、驱动与制动复习](references/longitudinal-review.md)。按发布时间，A 是提纲，B 是补充。用 `python scripts/knowledge.py notes B05` 反查图序、物理页和解题卡。抽背用 `notes A02 --student`，只给一问，答后追问。笔记反映的考情未独立验证。
+
+用 `python scripts/balance.py --example ice --out 新目录` 或 `--example ev` 生成同车速轴的力、功率和动力因数三图。题给数据用 `--config` 替换教学参数。注意 3B 第 20 页高速功率印值 13.52 kW，按给定条件轴端复算约 20.38 kW。用 `python scripts/calc.py evcase` 分开核对额定、峰值、爬坡和转速，区间平均减速度用 `mfdd`。
+
 ## 按所求量选择模型
 
 |章|讲义与重点|最易改变结论的条件|

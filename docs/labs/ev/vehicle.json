@@ -1,0 +1,18 @@
+{
+  "mass_kg": 1500,
+  "radius_m": 0.3,
+  "rolling": 0.012,
+  "grade": 0.0,
+  "cda_m2": 0.62,
+  "rho": 1.225,
+  "efficiency": 0.9,
+  "g": 9.81,
+  "ratios": [
+    8
+  ],
+  "motor_Nm_rpm": [
+    190,
+    3000,
+    9000
+  ]
+}

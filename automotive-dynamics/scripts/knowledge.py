@@ -11,6 +11,49 @@ ALIASES={
 'K7-01':'1/4车 四分之一悬架 平顺性','K7-02':'固有频率 双质量','K7-07':'舒适性 均方根 RMS',
 'K6-10':'侧翻 翻车 横向载荷转移率','K6-06':'防倾杆 稳定杆','K2-05':'滑移率 滑转率 空转','K2-10':'摩擦圆 附着椭圆',
 'K3-12':'电机匹配 减速比 最高车速','K3-05':'风阻 行驶阻力','K3-10':'电耗 回收电量','K5-11':'特征根 阻尼比'}
+ALIASES.update({
+'K2-13':'附着椭圆怎么读 侧向余量 复合工况',
+'K3-15':'理想动力装置特性 电动机工作特性 恒转矩 恒功率',
+'K3-16':'五挡工作范围最大 为什么5挡工作范围最大 等比数列 换挡 等比分配的优点',
+'K3-17':'减小空气阻力 风阻 减阻措施 空气阻力分类 尾涡',
+'K3-18':'道路阻力系数 坡度阻力 负坡度',
+'K3-19':'一挡一定比二挡加速快吗 1挡加速能力一定比2挡强吗 一档和二档 加速阻力 δ的推导',
+'K3-20':'动力性三图 动力特性图 驱动力图怎么画 后备功率 功率平衡图',
+'K3-21':'最大爬坡度 回代转速 恒转矩区',
+'K3-22':'13.52 20.38 20kW 额定功率怎么算 高速功率',
+'K3-23':'峰值功率核算 零百加速 0.36',
+'K4-14':'f线 r线 I线 怎么画制动力分配图',
+'K4-15':'满载空载 同步附着 制动效率',
+'K4-16':'MFDD 平均充分发出的减速度 平均减速度 25.92',
+'K4-17':'效能恒定性 热衰退 水衰退 涉水 Kef',
+'K4-18':'Brake pull Brake drift 制动跑偏 制动侧滑 左右制动力差'
+})
+
+def note_guide(code, chapter, student, follow, only, limit):
+    records=DATA['notes']
+    if code not in ('','A','B') and code not in records:
+        raise ValueError('请用 A、B 或两位图号，如 A11、B05。')
+    count=0
+    seen=set()
+    for tag,entry in records.items():
+        if not tag.startswith(code):continue
+        ids=[k for k in entry['cards'] if not chapter or DATA['cards'][k]['ch']==chapter]
+        if not ids and (chapter or student):continue
+        if not student:
+            print(tag,entry['title'],'对应页',entry['ref'] or '概览', '知识卡', ' '.join(ids) or '无', '原创练习',' '.join(entry['problems']) or '—')
+            count+=1
+            if code==tag:
+                for cid in ids:print(render(cid,DATA['cards'][cid],False,follow,only))
+        else:
+            for cid in ids:
+                if cid in seen:continue
+                seen.add(cid)
+                print(tag,render(cid,DATA['cards'][cid],True,follow,only))
+                count+=1
+                if count>=(limit or 1):return
+        if limit and count>=limit:return
+    if not count:print('该图或该章节没有匹配的练习，请查 A02 的提纲或 B 的补充。')
+
 def project(path=None):
     if path:return Path(path).expanduser().resolve()
     for start in (Path.cwd(),ROOT):
@@ -26,7 +69,7 @@ def status(base):
             print(k,x['name'],x['pages'],st)
         print('本机识别库', (base/'汽车动力学资料库'/'原页索引.sqlite').is_file())
 def norm(s):
-    return ''.join(unicodedata.normalize('NFKC',s).lower().split()).replace('刹车','制动')
+    return ''.join(unicodedata.normalize('NFKC',s).lower().split()).replace('刹车','制动').replace('档','挡')
 def score(query,title,detail):
     if not query:return 1
     a,b=norm(title),norm(detail)
@@ -83,7 +126,7 @@ def output_page(base,key,out):
         print(out.resolve())
 def run():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('mode',choices=['source-status','source-page','source-search','outline','search','symbols','get','questions','review','quiz','grade'])
+    p.add_argument('mode',choices=['source-status','source-page','source-search','outline','search','symbols','get','questions','review','quiz','grade','notes'])
     p.add_argument('term',nargs='?',default='')
     p.add_argument('scores',nargs='*',type=float)
     p.add_argument('--chapter',type=int,choices=range(2,8))
@@ -92,6 +135,8 @@ def run():
     p.add_argument('--follow-only',action='store_true');p.add_argument('--ocr',action='store_true')
     a=p.parse_args();m=a.mode;term=a.term.strip();key=term.upper();base=project(a.root)
     if a.student and (a.ocr or m=='grade'):p.error('学生模式不显示识别文本与评分。')
+    if m=='notes':
+        return note_guide(key,a.chapter,a.student,a.follow,a.follow_only,a.limit)
     if m=='symbols':
         for ch,names,desc,unit,cid in SYMBOLS:
             if a.chapter and a.chapter!=ch:continue
