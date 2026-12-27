@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="620" viewBox="0 0 1040 620">
+<title>F3-03 回收电量与百公里能耗 · 计算图解</title>
+<rect width="1040" height="620" fill="white"/>
+<rect width="1040" height="75" fill="#062637"/>
+<rect y="562" width="1040" height="58" fill="#eef7f7"/>
+<g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="40.00" y="48.00" font-size="25" font-weight="700" text-anchor="start" fill="#8be1d2">F3-03</text>
+<text x="162.00" y="50.00" font-size="32" font-weight="700" text-anchor="start" fill="white">回收电量与百公里能耗</text>
+<text x="996.00" y="48.00" font-size="22" font-weight="400" text-anchor="end" fill="#b5e4e8">计算图解</text>
+<text x="40.00" y="119.00" font-size="22" font-weight="400" text-anchor="start" fill="#415e70">净能耗 / (kWh/100 km)</text>
+<line x1="105.00" y1="153.00" x2="105.00" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="105.00" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">0</text>
+<line x1="249.50" y1="153.00" x2="249.50" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="249.50" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">1</text>
+<line x1="394.00" y1="153.00" x2="394.00" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="394.00" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">2</text>
+<line x1="538.50" y1="153.00" x2="538.50" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="538.50" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">3</text>
+<line x1="683.00" y1="153.00" x2="683.00" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="683.00" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">4</text>
+<line x1="827.50" y1="153.00" x2="827.50" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="827.50" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">5</text>
+<line x1="972.00" y1="153.00" x2="972.00" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="972.00" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">6</text>
+<line x1="105.00" y1="486.00" x2="972.00" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="493.00" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">12</text>
+<line x1="105.00" y1="419.40" x2="972.00" y2="419.40" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="426.40" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">14</text>
+<line x1="105.00" y1="352.80" x2="972.00" y2="352.80" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="359.80" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">16</text>
+<line x1="105.00" y1="286.20" x2="972.00" y2="286.20" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="293.20" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">18</text>
+<line x1="105.00" y1="219.60" x2="972.00" y2="219.60" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="226.60" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">20</text>
+<line x1="105.00" y1="153.00" x2="972.00" y2="153.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="160.00" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">22</text>
+<line x1="105.00" y1="153.00" x2="105.00" y2="486.00" stroke="#102f46" stroke-width="2"/>
+<line x1="105.00" y1="486.00" x2="972.00" y2="486.00" stroke="#102f46" stroke-width="2"/>
+<text x="538.50" y="547.00" font-size="22" font-weight="400" text-anchor="middle" fill="#415e70">电池端回充量 / kWh</text>
+<line x1="760.00" y1="111.00" x2="808.00" y2="111.00" stroke="#007b7a" stroke-width="4"/>
+<text x="819.00" y="118.00" font-size="21" font-weight="700" text-anchor="start" fill="#007b7a">净能耗</text>
+<polyline points="105.00,177.98 972.00,427.73" fill="none" stroke="#007b7a" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="538.50" y1="302.85" x2="538.50" y2="486.00" stroke="#415e70" stroke-width="1.7" stroke-dasharray="5 6"/>
+<circle cx="538.50" cy="302.85" r="7" fill="#007b7a" stroke="white" stroke-width="2.2"/>
+<text x="40.00" y="600.00" font-size="23" font-weight="700" text-anchor="start" fill="#07535b">回充 3 kWh 时净支出为 14 kWh，折合 17.5 kWh/100 km。回充只减一次。</text>
+</g></svg>

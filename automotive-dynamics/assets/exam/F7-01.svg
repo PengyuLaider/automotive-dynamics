@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="620" viewBox="0 0 1040 620">
+<title>F7-01 非簧载质量与高阶主频率 · 补图练习</title>
+<rect width="1040" height="620" fill="white"/>
+<rect width="1040" height="75" fill="#062637"/>
+<rect y="562" width="1040" height="58" fill="#eef7f7"/>
+<g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="40.00" y="48.00" font-size="25" font-weight="700" text-anchor="start" fill="#8be1d2">F7-01</text>
+<text x="162.00" y="50.00" font-size="32" font-weight="700" text-anchor="start" fill="white">非簧载质量与高阶主频率</text>
+<text x="996.00" y="48.00" font-size="22" font-weight="400" text-anchor="end" fill="#b5e4e8">补图练习</text>
+<text x="40.00" y="119.00" font-size="22" font-weight="400" text-anchor="start" fill="#415e70">高阶主频率 / Hz</text>
+<line x1="105.00" y1="153.00" x2="105.00" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="105.00" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">20</text>
+<line x1="249.50" y1="153.00" x2="249.50" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="249.50" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">30</text>
+<line x1="394.00" y1="153.00" x2="394.00" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="394.00" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">40</text>
+<line x1="538.50" y1="153.00" x2="538.50" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="538.50" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">50</text>
+<line x1="683.00" y1="153.00" x2="683.00" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="683.00" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">60</text>
+<line x1="827.50" y1="153.00" x2="827.50" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="827.50" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">70</text>
+<line x1="972.00" y1="153.00" x2="972.00" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="972.00" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">80</text>
+<line x1="105.00" y1="486.00" x2="972.00" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="493.00" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">6</text>
+<line x1="105.00" y1="419.40" x2="972.00" y2="419.40" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="426.40" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">8</text>
+<line x1="105.00" y1="352.80" x2="972.00" y2="352.80" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="359.80" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">10</text>
+<line x1="105.00" y1="286.20" x2="972.00" y2="286.20" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="293.20" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">12</text>
+<line x1="105.00" y1="219.60" x2="972.00" y2="219.60" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="226.60" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">14</text>
+<line x1="105.00" y1="153.00" x2="972.00" y2="153.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="160.00" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">16</text>
+<line x1="105.00" y1="153.00" x2="105.00" y2="486.00" stroke="#102f46" stroke-width="2"/>
+<line x1="105.00" y1="486.00" x2="972.00" y2="486.00" stroke="#102f46" stroke-width="2"/>
+<text x="538.50" y="547.00" font-size="22" font-weight="400" text-anchor="middle" fill="#415e70">非簧载质量 / kg</text>
+<text x="40.00" y="600.00" font-size="23" font-weight="400" text-anchor="start" fill="#102f46">取 Q7-02 的无阻尼模型，改变车轮质量。标出 40、60 kg 的主频率。</text>
+</g></svg>

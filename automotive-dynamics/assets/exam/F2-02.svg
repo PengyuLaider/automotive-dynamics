@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="620" viewBox="0 0 1040 620">
+<title>F2-02 制动转弯时的附着圆 · 补图练习</title>
+<rect width="1040" height="620" fill="white"/>
+<rect width="1040" height="75" fill="#062637"/>
+<rect y="562" width="1040" height="58" fill="#eef7f7"/>
+<g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="40.00" y="48.00" font-size="25" font-weight="700" text-anchor="start" fill="#8be1d2">F2-02</text>
+<text x="162.00" y="50.00" font-size="32" font-weight="700" text-anchor="start" fill="white">制动转弯时的附着圆</text>
+<text x="996.00" y="48.00" font-size="22" font-weight="400" text-anchor="end" fill="#b5e4e8">补图练习</text>
+<text x="40.00" y="119.00" font-size="22" font-weight="400" text-anchor="start" fill="#415e70">侧向力幅值 / kN</text>
+<line x1="193.00" y1="153.00" x2="193.00" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="193.00" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">0</text>
+<line x1="276.25" y1="153.00" x2="276.25" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="276.25" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">0.8</text>
+<line x1="359.50" y1="153.00" x2="359.50" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="359.50" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">1.6</text>
+<line x1="442.75" y1="153.00" x2="442.75" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="442.75" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">2.4</text>
+<line x1="526.00" y1="153.00" x2="526.00" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="526.00" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">3.2</text>
+<line x1="193.00" y1="486.00" x2="526.00" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="178.00" y="493.00" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">0</text>
+<line x1="193.00" y1="402.75" x2="526.00" y2="402.75" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="178.00" y="409.75" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">0.8</text>
+<line x1="193.00" y1="319.50" x2="526.00" y2="319.50" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="178.00" y="326.50" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">1.6</text>
+<line x1="193.00" y1="236.25" x2="526.00" y2="236.25" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="178.00" y="243.25" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">2.4</text>
+<line x1="193.00" y1="153.00" x2="526.00" y2="153.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="178.00" y="160.00" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">3.2</text>
+<line x1="193.00" y1="153.00" x2="193.00" y2="486.00" stroke="#102f46" stroke-width="2"/>
+<line x1="193.00" y1="486.00" x2="526.00" y2="486.00" stroke="#102f46" stroke-width="2"/>
+<text x="359.50" y="547.00" font-size="22" font-weight="400" text-anchor="middle" fill="#415e70">纵向力幅值 / kN</text>
+<text x="616.00" y="228.00" font-size="22" font-weight="400" text-anchor="start" fill="#415e70">合力上限</text>
+<line x1="730.00" y1="232.00" x2="950.00" y2="232.00" stroke="#415e70" stroke-width="1.4"/>
+<text x="616.00" y="303.00" font-size="22" font-weight="400" text-anchor="start" fill="#415e70">侧向上限</text>
+<line x1="730.00" y1="307.00" x2="950.00" y2="307.00" stroke="#415e70" stroke-width="1.4"/>
+<text x="616.00" y="378.00" font-size="22" font-weight="400" text-anchor="start" fill="#415e70">纵向上限</text>
+<line x1="730.00" y1="382.00" x2="950.00" y2="382.00" stroke="#415e70" stroke-width="1.4"/>
+<text x="40.00" y="600.00" font-size="23" font-weight="400" text-anchor="start" fill="#102f46">轮荷 4 kN，μ = 0.8。标出需求点 (1.92, 2.70) 并判断能否同时满足。</text>
+</g></svg>

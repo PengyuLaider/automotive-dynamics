@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="620" viewBox="0 0 1040 620">
+<title>F4-02 固定分配下，哪一轴先到附着极限 · 补图练习</title>
+<rect width="1040" height="620" fill="white"/>
+<rect width="1040" height="75" fill="#062637"/>
+<rect y="562" width="1040" height="58" fill="#eef7f7"/>
+<g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="40.00" y="48.00" font-size="25" font-weight="700" text-anchor="start" fill="#8be1d2">F4-02</text>
+<text x="162.00" y="50.00" font-size="32" font-weight="700" text-anchor="start" fill="white">固定分配下，哪一轴先到附着极限</text>
+<text x="996.00" y="48.00" font-size="22" font-weight="400" text-anchor="end" fill="#b5e4e8">补图练习</text>
+<text x="40.00" y="119.00" font-size="22" font-weight="400" text-anchor="start" fill="#415e70">所需附着系数</text>
+<line x1="105.00" y1="153.00" x2="105.00" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="105.00" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">0</text>
+<line x1="228.86" y1="153.00" x2="228.86" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="228.86" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">0.1</text>
+<line x1="352.71" y1="153.00" x2="352.71" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="352.71" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">0.2</text>
+<line x1="476.57" y1="153.00" x2="476.57" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="476.57" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">0.3</text>
+<line x1="600.43" y1="153.00" x2="600.43" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="600.43" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">0.4</text>
+<line x1="724.29" y1="153.00" x2="724.29" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="724.29" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">0.5</text>
+<line x1="848.14" y1="153.00" x2="848.14" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="848.14" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">0.6</text>
+<line x1="972.00" y1="153.00" x2="972.00" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="972.00" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">0.7</text>
+<line x1="105.00" y1="486.00" x2="972.00" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="493.00" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">0</text>
+<line x1="105.00" y1="449.00" x2="972.00" y2="449.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="456.00" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">0.1</text>
+<line x1="105.00" y1="412.00" x2="972.00" y2="412.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="419.00" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">0.2</text>
+<line x1="105.00" y1="375.00" x2="972.00" y2="375.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="382.00" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">0.3</text>
+<line x1="105.00" y1="338.00" x2="972.00" y2="338.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="345.00" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">0.4</text>
+<line x1="105.00" y1="301.00" x2="972.00" y2="301.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="308.00" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">0.5</text>
+<line x1="105.00" y1="264.00" x2="972.00" y2="264.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="271.00" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">0.6</text>
+<line x1="105.00" y1="227.00" x2="972.00" y2="227.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="234.00" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">0.7</text>
+<line x1="105.00" y1="190.00" x2="972.00" y2="190.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="197.00" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">0.8</text>
+<line x1="105.00" y1="153.00" x2="972.00" y2="153.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="160.00" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">0.9</text>
+<line x1="105.00" y1="153.00" x2="105.00" y2="486.00" stroke="#102f46" stroke-width="2"/>
+<line x1="105.00" y1="486.00" x2="972.00" y2="486.00" stroke="#102f46" stroke-width="2"/>
+<text x="538.50" y="547.00" font-size="22" font-weight="400" text-anchor="middle" fill="#415e70">制动强度 z</text>
+<text x="40.00" y="600.00" font-size="23" font-weight="400" text-anchor="start" fill="#102f46">从 Q4-02 求前后轴需求，画出 μ = 0.50 的水平线并找出首个交点。</text>
+</g></svg>

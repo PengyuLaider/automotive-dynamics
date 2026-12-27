@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="620" viewBox="0 0 1040 620">
+<title>F2-01 纵向滑动率与车轮角速度 · 补图练习</title>
+<rect width="1040" height="620" fill="white"/>
+<rect width="1040" height="75" fill="#062637"/>
+<rect y="562" width="1040" height="58" fill="#eef7f7"/>
+<g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="40.00" y="48.00" font-size="25" font-weight="700" text-anchor="start" fill="#8be1d2">F2-01</text>
+<text x="162.00" y="50.00" font-size="32" font-weight="700" text-anchor="start" fill="white">纵向滑动率与车轮角速度</text>
+<text x="996.00" y="48.00" font-size="22" font-weight="400" text-anchor="end" fill="#b5e4e8">补图练习</text>
+<text x="40.00" y="119.00" font-size="22" font-weight="400" text-anchor="start" fill="#415e70">纵向滑动率 Sx / %</text>
+<line x1="105.00" y1="153.00" x2="105.00" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="105.00" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">0</text>
+<line x1="249.50" y1="153.00" x2="249.50" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="249.50" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">20</text>
+<line x1="394.00" y1="153.00" x2="394.00" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="394.00" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">40</text>
+<line x1="538.50" y1="153.00" x2="538.50" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="538.50" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">60</text>
+<line x1="683.00" y1="153.00" x2="683.00" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="683.00" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">80</text>
+<line x1="827.50" y1="153.00" x2="827.50" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="827.50" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">100</text>
+<line x1="972.00" y1="153.00" x2="972.00" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="972.00" y="515.00" font-size="20" font-weight="400" text-anchor="middle" fill="#415e70">120</text>
+<line x1="105.00" y1="486.00" x2="972.00" y2="486.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="493.00" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">-100</text>
+<line x1="105.00" y1="430.50" x2="972.00" y2="430.50" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="437.50" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">-75</text>
+<line x1="105.00" y1="375.00" x2="972.00" y2="375.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="382.00" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">-50</text>
+<line x1="105.00" y1="319.50" x2="972.00" y2="319.50" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="326.50" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">-25</text>
+<line x1="105.00" y1="264.00" x2="972.00" y2="264.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="271.00" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">0</text>
+<line x1="105.00" y1="208.50" x2="972.00" y2="208.50" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="215.50" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">25</text>
+<line x1="105.00" y1="153.00" x2="972.00" y2="153.00" stroke="#cfdfe6" stroke-width="1.4"/>
+<text x="90.00" y="160.00" font-size="20" font-weight="400" text-anchor="end" fill="#415e70">50</text>
+<line x1="105.00" y1="153.00" x2="105.00" y2="486.00" stroke="#102f46" stroke-width="2"/>
+<line x1="105.00" y1="486.00" x2="972.00" y2="486.00" stroke="#102f46" stroke-width="2"/>
+<line x1="105.00" y1="264.00" x2="972.00" y2="264.00" stroke="#415e70" stroke-width="1.8"/>
+<text x="538.50" y="547.00" font-size="22" font-weight="400" text-anchor="middle" fill="#415e70">车轮角速度 ω / (rad/s)</text>
+<text x="40.00" y="600.00" font-size="23" font-weight="400" text-anchor="start" fill="#102f46">车速 18 m/s，半径 0.30 m。标出纯滚动点，并补全两侧曲线。</text>
+</g></svg>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "汽车动力学"
+  short_description: "按汽车动力学讲义读图、答疑纠错、复算习题并制作作业与仿真报告"
+  default_prompt: "请用 $automotive-dynamics 结合讲义和我提供的题图讲解这道题，列出假设、推导、单位与复核结果。"
