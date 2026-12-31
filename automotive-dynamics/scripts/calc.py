@@ -75,7 +75,7 @@ def steer(m,a,b,cf,cr,u,delta):
         result.update(yaw_gain_s_inv=gain,r_rad_s=r,ay_m_s2=u*r,R_m=u/r if r else None,beta_rad=b*r/u-m*u*r*a/(L*cr))
     return result
 def poles(real,imag):
-    """5B:31 一对复共轭极点的实部和虚部，单位 s⁻¹。"""
+    """5N:39、5B:31 一对复共轭极点的实部和虚部，单位 s⁻¹。"""
     wn=math.hypot(real,imag);positive(wn);check(imag!=0,'本题需复共轭极点。')
     return dict(wn_rad_s=wn,fn_Hz=wn/(2*math.pi),fd_Hz=abs(imag)/(2*math.pi),zeta=-real/wn,stable=real<0)
 def roll(track,h,ay,mu,g=9.81):
@@ -177,7 +177,149 @@ def evcase():
                 slope_point_ratio_5_6=evpoint(15,5.6,.287,eta,127.3,1500,6000,slope),
                 note='按例题条件核查，末段拟合不能单独证明整段加速时间。')
 
-MODES=(slip,circle,drive,gearing,energy,brake,stop,blend,steer,poles,roll,bar,ride,response,inertia,reserve,mfdd,evpoint,evcase)
+def heading(speed,psi_deg,chi_deg):
+    """1N:11 地速 m/s、车头方位与轨迹方向 °，共同基准，逆时针为正，平面。"""
+    positive(speed)
+    beta=(chi_deg-psi_deg+180)%360-180
+    a=math.radians(beta);u=speed*math.cos(a);v=speed*math.sin(a)
+    p=math.radians(psi_deg)
+    return dict(beta_deg=beta,u_m_s=u,v_m_s=v,Xdot_m_s=u*math.cos(p)-v*math.sin(p),
+                Ydot_m_s=u*math.sin(p)+v*math.cos(p))
+
+def body(u,v,udot,vdot,yaw,m=None):
+    """1N:11 水平车体系速度 m/s、分量导数 m/s²、横摆角速度 rad/s，可给质量 kg。"""
+    ax=udot-yaw*v;ay=vdot+yaw*u
+    d=dict(ax_m_s2=ax,ay_m_s2=ay)
+    if m is not None:
+        positive(m);d.update(Fx_N=m*ax,Fy_N=m*ay)
+    return d
+
+def drop(m,first,last,elapsed,cycles=1):
+    """2N:40 线性欠阻尼。同向峰值幅度同单位，等效质量 kg、总用时 s、相隔完整周期数。"""
+    positive(m,first,last,elapsed,cycles)
+    check(int(cycles)==cycles and first>=last,'需同向峰值幅度不增，周期数为正整数。')
+    sigma=math.log(first/last)/elapsed
+    wd=math.tau*cycles/elapsed;wn=math.hypot(sigma,wd)
+    return dict(decrement=sigma*elapsed/cycles,sigma_s_inv=sigma,wd_rad_s=wd,
+                wn_rad_s=wn,zeta=sigma/wn,k_N_m=m*wn**2,c_Ns_m=2*m*sigma,
+                check_last=first*math.exp(-sigma*elapsed))
+
+def dugoff(sx,alpha,cx,ka,mu,fz):
+    """2N:44 严格用页内 Sx、1+Sx，α 为 rad，纵滑刚度 N，带符号侧偏斜率 N/rad，μ、Fz N。"""
+    positive(cx,mu,fz);check(-1<sx<=1 and abs(alpha)<math.pi/2 and ka!=0,'限 −1<Sx≤1，侧偏角绝对值小于 π/2，侧偏斜率非零。')
+    x=cx*sx/(1+sx);y=ka*math.tan(alpha)/(1+sx)
+    r=math.hypot(x,y);l=mu*fz/(2*r) if r else None
+    fac=1 if l is None or l>=1 else l*(2-l)
+    return dict(linear_Fx_N=x,linear_Fy_N=y,lam=l,factor=fac,Fx_N=x*fac,Fy_N=y*fac,
+                utilization=r*fac/(mu*fz),branch='线性' if fac==1 else '折减')
+
+def magic(x,b,c,d,e,sh=0,sv=0):
+    """2N:44–45 X、B、C、D、E 及可选 Sh、Sv。按原拟合单位。输出值与该点导数。"""
+    q=b*(x+sh);t=q-e*(q-math.atan(q));phi=c*math.atan(t)
+    return dict(Y=d*math.sin(phi)+sv,dY_dX=b*c*d*math.cos(phi)*(1-e+e/(1+q*q))/(1+t*t),
+                center_X=-sh,center_Y=sv,center_slope=b*c*d)
+
+def converter(n,torque,i,k):
+    """3N:8–12 泵轮转速 rpm、转矩 N·m、速比 nT/nP、变矩比 TT/TP，正向液力工况。"""
+    positive(n,torque,k);frac(i);check(k*i<=1+1e-12,'被动变矩器效率超过 1，请检查速比或变矩比。')
+    return dict(turbine_rpm=n*i,turbine_Nm=torque*k,eta=i*k,pump_kW=n*torque/9549,
+                turbine_kW=n*torque*i*k/9549,loss_kW=n*torque*(1-i*k)/9549)
+
+def economy(speed,rolling,cda,eta,aux=0):
+    """3N:44–49 平路无风匀速，车速 km/h、滚阻 N、CdA m²、总效率、电池侧附件 kW。"""
+    positive(speed,eta);frac(eta);check(min(rolling,cda,aux)>=0,'阻力、面积和附件耗电须非负。')
+    a=rolling/(3.6*eta);b=cda/(21.15*3.6*eta);c=aux*1000
+    optimum=(c/(2*b))**(1/3) if b and c else None
+    total=a+b*speed**2+c/speed
+    return dict(rolling_Wh_km=a,aero_Wh_km=b*speed**2,aux_Wh_km=c/speed,total_Wh_km=total,
+                battery_kW=total*speed/1000,slope=2*b*speed-c/speed**2,
+                interior_min_kmh=optimum,min_Wh_km=a+3*b*optimum**2 if optimum else None)
+
+def cells(energy,volts,ah,boxes,vmin,vmax):
+    """3N:66–76 教学额定量。需求 kWh、单体 V 和 Ah、等串数箱数、总电压下限与上限 V。"""
+    positive(energy,volts,ah,boxes,vmin,vmax)
+    check(int(boxes)==boxes and vmax>=vmin,'箱数须为整数，电压上下界须有序。')
+    n=int(boxes);lo=n*math.ceil(vmin/(volts*n)-1e-12);hi=n*math.floor(vmax/(volts*n)+1e-12)
+    check(lo>=1 and hi<=1000000 and (hi-lo)//n<10000,'请核对单位及枚举范围。')
+    best=None;count=0
+    for ns in range(lo,hi+1,n):
+        parallel=max(1,math.ceil(1000*energy/(ns*volts*ah)-1e-12))
+        count+=1
+        candidate=(ns*parallel,ns,parallel)
+        if best is None or candidate<best:best=candidate
+    out=dict(feasible=bool(best),candidate_count=count,series_lower=lo,series_upper=hi)
+    if best:
+        num,ns,np=best
+        out.update(series=ns,parallel=np,cells=num,series_per_box=ns//n,pack_V=ns*volts,
+                   pack_Ah=np*ah,nominal_kWh=num*volts*ah/1000)
+    return out
+
+def wheel(v,w,r,m,inertia,tb,fz,sp,peak,slide):
+    """4N:26–34 单轮瞬时量。m/s、rad/s、m、kg、kg·m²、制动力矩 N·m、轮荷 N、峰位、峰值及滑动系数。"""
+    positive(v,r,m,inertia,fz,peak)
+    check(0<=r*w<=v*(1+1e-12) and tb>=0 and 0<sp<1 and 0<=slide<=peak,'限向前制动，检查轮速与分段附着参数。')
+    s=max(0.,1-r*w/v)
+    mu=peak*s/sp if s<=sp else peak+(slide-peak)*(s-sp)/(1-sp)
+    force=mu*fz;dv=-force/m;dw=(force*r-tb)/inertia
+    raw=-r*dw/v+(1-s)*dv/v
+    if w==0 and dw<0:dw=0.
+    return dict(s=s,mu=mu,Fx_magnitude_N=force,dv_m_s2=dv,dw_rad_s2=dw,
+                ds_s_inv=-r*dw/v+(1-s)*dv/v,free_ds_s_inv=raw,locked=w==0 and tb>=force*r)
+
+def trailer(gz,ga,bz,ba):
+    """4N:41–44 水平全挂简化，依次两车重量、各自制动力大小，均为 kN。压杆取正。"""
+    positive(gz,ga);check(min(bz,ba)>=0,'制动力用大小。')
+    z=(bz+ba)/(gz+ga);h=bz-gz*z
+    if math.isclose(bz/gz,ba/ga,abs_tol=1e-12,rel_tol=1e-12):h=0.
+    return dict(zZ=bz/gz,zA=ba/ga,z=z,compression_kN=h,other_side_kN=ga*z-ba,
+                state='受压' if h>0 else '受拉' if h<0 else '零杆力',matched_BA_kN=ga*bz/gz)
+
+def ackermann(length,track,radius):
+    """5N:3 同轮距，轴距、轮距、后轴中心半径 m。低速纯滚。"""
+    positive(length,track,radius);ri=radius-track/2;ro=ri+track
+    check(ri>0,'转弯中心应位于内侧轮迹之外。')
+    return dict(inner_deg=math.degrees(math.atan(length/ri)),outer_deg=math.degrees(math.atan(length/ro)),
+                inner_rear_m=ri,inner_front_m=math.hypot(ri,length),
+                offtrack_m=length**2/(math.hypot(ri,length)+ri),approx_m=length**2/(2*ri))
+
+def gradient(u,length,slope,g=9.81):
+    """5N:14–20 车速 m/s，轴距 m，恒速局部参考前轮转角斜率 rad/(ay/g)。"""
+    positive(u,length,g)
+    ref=g*length/u**2;excess=slope-ref
+    if math.isclose(slope,ref,rel_tol=1e-10,abs_tol=1e-12):excess=0
+    return dict(ackermann_slope=ref,angle_difference_slope=excess,local_K=excess/(g*length),
+                mode='不足转向' if excess>0 else '过多转向' if excess<0 else '中性转向',
+                branch='上升支' if slope>0 else '下降支' if slope<0 else '临界点')
+
+def yawbalance(m,a,b,ay,moment,track):
+    """5N:61–66 稳态，质量 kg、质心至前后轴距 m、侧加速度 m/s²、附加横摆力矩 N·m、轮距 m。左正。"""
+    positive(m,a,b,track);force=m*ay
+    return dict(front_N=(force*b-moment)/(a+b),rear_N=(force*a+moment)/(a+b),
+                left_Fx_N=-moment/track,right_Fx_N=moment/track,delta_Fx_N=2*moment/track)
+
+def yawfreq(m,a,b,cf,cr,iz,u,freq=0.6):
+    """5N:23–39 正轴刚度二自由度横摆频响，kg、m、m、N/rad、N/rad、kg·m²、m/s；可指定 Hz。"""
+    import cmath
+    positive(m,a,b,cf,cr,iz,u);check(freq>=0,'频率需非负。')
+    st=steer(m,a,b,cf,cr,u,0)
+    check(st['stable_linear'],'临界或不稳定，不能报告稳态频响。')
+    L=a+b
+    h=(cf+cr)/(m*u)+(a*a*cf+b*b*cr)/(iz*u)
+    d=cf*cr*L**2*(1+st['K_s2_m2']*u**2)/(m*iz*u*u)
+    p=a*cf/iz;q=L*cf*cr/(m*iz*u)
+    def at(f):
+        s=1j*math.tau*f;H=(p*s+q)/(s*s+h*s+d)
+        return dict(Hz=f,gain=abs(H),phase_deg=math.degrees(cmath.phase(H)))
+    # x=ω²。对幅值平方 (p²x+q²)/(x²+(h²−2d)x+d²) 求导，正根用有理化形式。
+    c=p*p*d*d-q*q*(h*h-2*d)
+    x=c/(q*q+math.sqrt(q**4+p*p*c)) if c>0 else 0.
+    peak=at(math.sqrt(x)/math.tau) if x else None
+    s=cmath.sqrt(h*h-4*d)
+    return dict(den=[1,h,d],num=[p,q],poles=[[w.real,w.imag] for w in ((-h+s)/2,(-h-s)/2)],
+                fn_Hz=math.sqrt(d)/math.tau,zeta=h/(2*math.sqrt(d)),dc_gain=q/d,peak=peak,
+                peak_ratio=peak['gain']/(q/d) if peak else None,at_01=at(.1),at_06=at(.6),requested=at(freq))
+
+MODES=(slip,circle,drive,gearing,energy,brake,stop,blend,steer,poles,roll,bar,ride,response,inertia,reserve,mfdd,evpoint,evcase,heading,body,drop,dugoff,magic,converter,economy,cells,wheel,trailer,ackermann,gradient,yawbalance,yawfreq)
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(required=True)
     for fn in MODES:

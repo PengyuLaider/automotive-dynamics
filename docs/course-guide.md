@@ -4,9 +4,17 @@
 
 第一次学可以先弄清一只轮胎能提供多少力，再研究整车需要多少力、如何在各轮之间分配。做错题复盘时，从下面的问题进入章节，用卡号定位公式，关掉解答后重画一次图。
 
+## 发展与坐标系
+
+[8 张知识卡](../automotive-dynamics/references/chapters/1.md) · [第一章逐页问题](../automotive-dynamics/references/latest/1.md) · [速度分解底图](../automotive-dynamics/assets/latest/N1-blank.svg)
+
+用 K1-05 区分车头方位和地速方向，K1-06 把速度投影到车体轴，K1-07 用匀速圆周运动核对基底转动项。试着只用一段轨迹解释车头方向，再列出还缺的观测量。
+
+新版各章另有[逐页提问、原页算例与五组图](../automotive-dynamics/references/latest-guide.md)。学完可做[五章综合练习](assignments/latest-worksheet.md)，再看[评分稿](assignments/latest-key.md)。
+
 ## 地面轮胎力学
 
-[13 张知识卡与 8 条随堂讲评](../automotive-dynamics/references/chapters/2.md) · [附着圆练习](../automotive-dynamics/assets/exam/F2-02.svg)
+[23 张知识卡与 10 条随堂讲评](../automotive-dynamics/references/chapters/2.md) · [附着圆练习](../automotive-dynamics/assets/exam/F2-02.svg)
 
 先说清研究对象。轮心约束、轮胎对地的作用和地面对轮胎的反作用不能随手代换。再看轮缘速度与轮心速度，验证静止、纯滚动和抱死三个极端。K2-05 处理正负号，K2-07 处理每度与每弧度，K2-10 处理同时制动和转弯。
 
@@ -14,7 +22,7 @@
 
 ## 汽车驱动动力学
 
-[23 张知识卡与 8 条随堂讲评](../automotive-dynamics/references/chapters/3.md) · [传动比练习](../automotive-dynamics/assets/exam/F3-02.svg)
+[34 张知识卡与 9 条随堂讲评](../automotive-dynamics/references/chapters/3.md) · [传动比练习](../automotive-dynamics/assets/exam/F3-02.svg)
 
 从驱动源转矩沿传动系算到轮边，逐项减去滚阻、风阻和坡阻。加速时考虑旋转惯量，匀速时用功率再算一遍。看 K3-12 时，把爬坡和极速各自允许的传动比区间先画在同一条数轴上。算能耗时，先给每一笔电量标明方向和测量端。
 
@@ -22,7 +30,7 @@
 
 ## 汽车制动动力学
 
-[18 张知识卡与 10 条随堂讲评](../automotive-dynamics/references/chapters/4.md) · [利用附着练习](../automotive-dynamics/assets/exam/F4-02.svg)
+[26 张知识卡与 10 条随堂讲评](../automotive-dynamics/references/chapters/4.md) · [利用附着练习](../automotive-dynamics/assets/exam/F4-02.svg)
 
 先按 K4-02 求动态轴荷。给定制动强度时，逐轴求需求再比较可用附着。给定路面时，分别解出两轴达到极限的强度。画完 K4-05 的需求曲线，再回到 K4-04 看首个交点之后实际地面力的变化。
 
@@ -30,7 +38,7 @@
 
 ## 汽车操纵动力学
 
-[15 张知识卡与 10 条随堂讲评](../automotive-dynamics/references/chapters/5.md) · [转角阶跃实验](labs/yaw/README.md)
+[27 张知识卡与 10 条随堂讲评](../automotive-dynamics/references/chapters/5.md) · [转角阶跃实验](labs/yaw/README.md)
 
 从侧向合力和横摆力矩列两式。先求恒定转角下的半径和横摆角速度，再看阶跃初段、峰值与收敛。K5-03、K5-06、K5-09 分别解决转向性质、稳态增益和过渡过程。K5-11 用复根模长和虚部各算一次频率。
 

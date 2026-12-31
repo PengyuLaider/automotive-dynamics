@@ -30,7 +30,7 @@ class Library(unittest.TestCase):
                         self.assertTrue(1<=nums[0]<=nums[-1]<=DATA['docs'][code]['pages'])
     def test_question_sources(self):
         qs=[v['ref'] for v in DATA['quiz'].values()]
-        self.assertCountEqual(qs,[k for k,v in DATA['pages'].items() if '选·' in v])
+        self.assertCountEqual(qs,[k for k,v in DATA['pages'].items() if '选·' in v or v.startswith('主观题·')])
     def test_card_and_symbol_links(self):
         for ch,_,_,_,key in SYMBOLS:self.assertEqual(DATA['cards'][key]['ch'],ch)
         for i in range(2,8):
@@ -108,7 +108,11 @@ class Library(unittest.TestCase):
     def test_refs(self):
         for f in ROOT.rglob('*.md'):
             for dest in re.findall(r'\]\(([^)]+)\)',f.read_text('utf8')):
-                self.assertTrue((f.parent/dest).is_file(),(f,dest))
+                rel,_,fragment=dest.partition('#')
+                target=(f.parent/rel).resolve() if rel else f
+                self.assertTrue(target.is_relative_to(ROOT) and target.is_file(),(f,dest))
+                if fragment:
+                    self.assertIn('## '+fragment,target.read_text('utf8').splitlines(),(f,dest))
 
 class Physics(unittest.TestCase):
     def test_slip(self):
@@ -331,5 +335,241 @@ class LongitudinalReview(unittest.TestCase):
                     for key,v in items:
                         for mark,step in v['rubric']:
                             self.assertEqual(step in text,teacher)
+
+
+class Latest(unittest.TestCase):
+    def test_all_five_books(self):
+        from knowledge import page_key
+        self.assertEqual([DATA['docs'][f'{i}N']['pages'] for i in range(1,6)],[19,45,86,47,67])
+        self.assertEqual(len(DATA['pages']),653)
+        self.assertEqual(set(DATA['lessons']),{k for k in DATA['pages'] if 'N:' in k})
+        for i in (2,3):
+            a,b=(DATA['docs'][f'{i}{s}'] for s in 'NA')
+            self.assertEqual(a['name'],b['name'])
+            for field in ('sha256','folder'):self.assertNotEqual(a[field],b[field])
+        for page,d in DATA['lessons'].items():
+            self.assertEqual(page_key(page),page)
+            self.assertTrue(d['prompt'])
+            self.assertTrue(d['cards'] or page.endswith(':1') or page in ('1N:15','1N:16'))
+            for k in d['cards']:self.assertTrue(DATA['cards'][k]['latest'])
+            for k in d['exercises']:self.assertIn(DATA['problems'][k]['card'],d['cards'])
+            for k in d['quiz']:self.assertEqual(DATA['quiz'][k]['ref'],page)
+        self.assertEqual(DATA['quiz']['S2N-22']['related'],'S2A-24')
+        self.assertEqual(DATA['quiz']['S2N-23']['related'],'S2A-25')
+        self.assertEqual(DATA['quiz']['S3N-49']['points'],10)
+        self.assertEqual(DATA['crosswalk']['5B:31'],['5N:39'])
+    def test_crosswalk_in_both_directions(self):
+        def expand(spec):
+            for part in filter(None,spec.split(',')):
+                book,nums=part.split(':');lo,*hi=nums.split('-')
+                for n in range(int(lo),int((hi or [lo])[0])+1):yield f'{book}:{n}'
+        forward={(key,n) for n,item in DATA['lessons'].items() for key in expand(item['old'])}
+        self.assertEqual(forward,{(old,n) for old,new in DATA['crosswalk'].items() for n in new})
+        for k,t in DATA['cards'].items():
+            self.assertEqual(set(expand(t.get('latest',''))),{n for n,v in DATA['lessons'].items() if k in v['cards']})
+    def test_new_page_and_recall(self):
+        from knowledge import page_key
+        for query in ['3N:49','3:049','第三章第49页','第三章 第四十九页','3n：49']:
+            self.assertEqual(page_key(query),'3N:49')
+        self.assertEqual(page_key('3',5),'5N:3')
+        for term in ['1N:20','5N:68','6:4','3A:49','1:0','3N:49.5','3N:1-9']:
+            with self.assertRaises(ValueError):page_key(term)
+        s=cli('knowledge.py','lesson','第三章第49页','--student')
+        self.assertIn('电耗',s)
+        for token in ('评分','讲评','1000P0','K3-31','Q3-14','10 分'):self.assertNotIn(token,s)
+        self.assertIn('Q3-14',cli('knowledge.py','lesson','3N:49'))
+        self.assertIn('5N:39',cli('knowledge.py','lesson','5B:31'))
+        self.assertIn('3N:62',cli('knowledge.py','notes','B05'))
+        self.assertIn('标色',cli('knowledge.py','source-page','2N:22','--student','--out','t.png',fail=True))
+        self.assertIn('不一致',cli('knowledge.py','lesson','3A:3','--edition','latest',fail=True))
+        self.assertIn('K3-31',cli('knowledge.py','search','电动车是不是越慢越省电','--limit','1'))
+        self.assertIn('K1-05',cli('knowledge.py','symbols','χ'))
+        self.assertEqual(len(cli('knowledge.py','quiz','--edition','latest','--student').strip().split('\n\n')),3)
+    def test_rotation_is_orthogonal(self):
+        d=c.heading(20,178,-176)
+        self.assertEqual(d['beta_deg'],6)
+        self.assertAlmostEqual(math.hypot(d['u_m_s'],d['v_m_s']),20)
+        self.assertAlmostEqual(d['Xdot_m_s'],20*math.cos(math.radians(-176)))
+        self.assertAlmostEqual(d['Ydot_m_s'],20*math.sin(math.radians(-176)))
+        q=c.body(16,1,-2,.3,.25,1200)
+        self.assertAlmostEqual(q['Fx_N'],-2700);self.assertAlmostEqual(q['Fy_N'],5160)
+        self.assertEqual(c.body(10,0,0,0,.2)['ay_m_s2'],2)
+        with self.assertRaises(ValueError):c.heading(0,30,0)
+    def test_drop_identification(self):
+        m,wn,z=35,75,.18
+        dt=4*math.pi/(wn*math.sqrt(1-z*z))
+        d=c.drop(m,10,10*math.exp(-wn*z*dt),dt,2)
+        self.assertAlmostEqual(d['k_N_m'],m*wn**2);self.assertAlmostEqual(d['c_Ns_m'],2*m*wn*z)
+        self.assertAlmostEqual(d['zeta'],z)
+        for vals in [(40,2,8,.2,2),(40,8,2,.2,1.5),(40,8,2,0,1)]:
+            with self.assertRaises(ValueError):c.drop(*vals)
+    def test_combined_force_and_magic(self):
+        for slip in (-.9,-.2,-.01,0,.03,.8):
+            q=c.dugoff(slip,.04,80000,-60000,.75,4000)
+            self.assertLessEqual(math.hypot(q['Fx_N'],q['Fy_N']),3000.000001)
+            self.assertLess(q['Fy_N'],0)
+            self.assertAlmostEqual(q['Fx_N']*q['linear_Fy_N'],q['Fy_N']*q['linear_Fx_N'],5)
+        self.assertIsNone(c.dugoff(0,0,80000,-60000,.75,4000)['lam'])
+        with self.assertRaises(ValueError):c.dugoff(-1,0,80000,-60000,.75,4000)
+        mf=lambda x:c.magic(x,10,1.3,4000,.9,.01,-50)
+        self.assertEqual(mf(-.01)['Y'],-50)
+        self.assertEqual(mf(-.01)['dY_dX'],52000)
+        h=1e-6;x=.04
+        self.assertAlmostEqual(mf(x)['dY_dX'],(mf(x+h)['Y']-mf(x-h)['Y'])/(2*h),3)
+    def test_converter_matching(self):
+        q=c.converter(2000,180,.55,1.5)
+        self.assertAlmostEqual(q['eta'],.825);self.assertAlmostEqual(q['turbine_Nm'],270)
+        self.assertAlmostEqual(q['pump_kW'],q['loss_kW']+q['turbine_kW'])
+        self.assertEqual(c.converter(2000,180,0,2)['turbine_kW'],0)
+        with self.assertRaises(ValueError):c.converter(2000,180,.9,1.5)
+    def test_energy_per_distance(self):
+        def ev(s,aux=1.5):return c.economy(s,150,.60,.9,aux)
+        d=ev(15);e=ev(45)
+        self.assertLess(d['battery_kW'],e['battery_kW'])
+        self.assertAlmostEqual(d['total_Wh_km'],148.26635,5);self.assertAlmostEqual(e['total_Wh_km'],97.36013,5)
+        self.assertLess(ev(15,0)['total_Wh_km'],ev(45,0)['total_Wh_km'])
+        self.assertIsNone(ev(15,0)['interior_min_kmh'])
+        v=d['interior_min_kmh']
+        self.assertAlmostEqual(v,44.08137,5);self.assertAlmostEqual(ev(v)['slope'],0)
+        for u in (v-1,v+1):self.assertGreater(ev(u)['total_Wh_km'],ev(v)['total_Wh_km'])
+        with self.assertRaises(ValueError):ev(0)
+    def test_integer_voltage_constraints(self):
+        q=c.cells(162,3.2,80,10,520,550)
+        self.assertEqual([q['series'],q['parallel'],q['pack_V']],[170,4,544])
+        self.assertAlmostEqual(c.cells(162,3.2,80,10,512,512)['nominal_kWh'],163.84)
+        self.assertFalse(c.cells(162,3.2,80,10,520,540)['feasible'])
+        with self.assertRaises(ValueError):c.cells(162,3.2,80,10.1,520,550)
+    def test_braked_wheel(self):
+        def wheel(w,T):return c.wheel(20,w,.30,400,1.2,T,4000,.2,.8,.6)
+        d=wheel(60,540);self.assertAlmostEqual(d['s'],.1);self.assertAlmostEqual(d['ds_s_inv'],.57)
+        h=1e-6
+        slope=(1-.3*(60+h*d['dw_rad_s2'])/(20+h*d['dv_m_s2'])-d['s'])/h
+        self.assertAlmostEqual(slope,d['ds_s_inv'],5)
+        self.assertTrue(wheel(0,1000)['locked']);self.assertEqual(wheel(0,1000)['ds_s_inv'],0)
+        self.assertLess(wheel(0,0)['ds_s_inv'],0)
+    def test_trailer_equilibrium(self):
+        for ba,H in [(12,16/3),(20,0),(28,-16/3)]:
+            d=c.trailer(80,40,40,ba)
+            self.assertAlmostEqual(d['compression_kN'],H);self.assertAlmostEqual(d['other_side_kN'],H)
+            self.assertAlmostEqual(40-H,80*d['z']);self.assertAlmostEqual(ba+H,40*d['z'])
+    def test_steer_geometry_and_local_gradient(self):
+        q=c.ackermann(2.8,1.6,6)
+        cot=lambda deg:1/math.tan(math.radians(deg))
+        self.assertAlmostEqual(cot(q['outer_deg'])-cot(q['inner_deg']),1.6/2.8)
+        self.assertGreater(q['approx_m'],q['offtrack_m'])
+        for slope,mode in ((.04,'过多转向'),(.0686,'中性转向'),(.09,'不足转向')):
+            self.assertEqual(c.gradient(20,2.8,slope,9.8)['mode'],mode)
+        self.assertEqual(c.gradient(20,2.8,0)['branch'],'临界点')
+    def test_direct_moment(self):
+        d=c.yawbalance(1500,1.2,1.6,4,840,1.6)
+        self.assertAlmostEqual(d['front_N']+d['rear_N'],6000)
+        self.assertAlmostEqual(1.2*d['front_N']-1.6*d['rear_N']+840,0)
+        self.assertAlmostEqual(.8*(d['right_Fx_N']-d['left_Fx_N']),840)
+    def test_transfer_from_two_force_equations(self):
+        import cmath
+        m,a,b,cf,cr,iz,u=1500,1.2,1.6,80000,80000,2500,20
+        response=lambda f:c.yawfreq(m,a,b,cf,cr,iz,u,f)
+        for freq in [0,.1,.6,1.2,3]:
+            s=2j*math.pi*freq
+            aa=m*u*s+cf+cr;ab=m*u+(a*cf-b*cr)/u
+            ba=a*cf-b*cr;bb=iz*s+(a*a*cf+b*b*cr)/u
+            r=(aa*a*cf-ba*cf)/(aa*bb-ab*ba)
+            d=response(freq)['requested']
+            self.assertAlmostEqual(abs(r),d['gain'])
+            self.assertAlmostEqual(math.degrees(cmath.phase(r)),d['phase_deg'])
+        peak=response(0)['peak']
+        for step in (-.01,.01):self.assertGreater(peak['gain'],response(peak['Hz']+step)['requested']['gain'])
+        n=c.yawfreq(1500,1.4,1.4,70000,70000,2500,20)
+        self.assertIsNone(n['peak']);self.assertAlmostEqual(n['dc_gain'],20/2.8)
+        self.assertAlmostEqual(n['at_06']['gain'],98000/abs(2500*1.2j*math.pi+2*1.4**2*70000/20))
+        with self.assertRaises(ValueError):c.yawfreq(1500,1.6,1.2,90000,30000,2500,45)
+    def test_latest_assignments(self):
+        previous={1:0,2:6,3:10,4:9,5:5,6:5,7:5}
+        items=get_items([k for k,v in DATA['problems'].items() if int(k.split('-')[1])>previous[v['ch']]])
+        self.assertTrue(all('N:' in v['ref'] for _,v in items))
+        self.assertEqual(len(items),22)
+        word=bool(importlib.util.find_spec('docx'))
+        with tempfile.TemporaryDirectory() as tmp:
+            outputs=export(items,tmp,'五章核验',docx=word)
+            for f in outputs:
+                teacher=f.stem=='参考解与评分'
+                if f.suffix=='.docx':
+                    with zipfile.ZipFile(f) as z:
+                        root=ET.fromstring(z.read('word/document.xml'))
+                        n=sum(v['card'] in FORMULAS for _,v in items) if teacher else 0
+                        self.assertEqual(len(root.findall('.//{*}oMath')),n)
+                        text=''.join(root.itertext())
+                else:text=f.read_text('utf8')
+                self.assertIn('满分 220 分',text)
+                for key,v in items:
+                    if not teacher:self.assertIn(v['q'],text)
+                    for _,step in v['rubric']:self.assertEqual(step in text,teacher)
+
+
+class LessonPractice(unittest.TestCase):
+    def test_metrics_sign_and_time(self):
+        from simulate import step_metrics
+        for sign in (-1,1):
+            rows=[(t,0,r*sign) for t,r in ((0,0),(.3,.19),(.4,.21),(.55,.24),(.6,.23))]
+            q=step_metrics(rows,.2*sign)
+            self.assertAlmostEqual(q['first_reach_s'],.35)
+            self.assertEqual(q['first_peak_s'],.55)
+            self.assertAlmostEqual(q['first_peak_pct'],120)
+            self.assertAlmostEqual(q['first_excess_pct'],20)
+            for steady in (0,.8*sign):
+                d=step_metrics(rows[:3],steady)
+                self.assertIsNone(d['first_peak_s']);self.assertIsNone(d['first_reach_s'])
+        for angle in (.02,-.02):
+            _,_,d=simulate('yaw',dict(DEFAULTS['yaw'],delta=angle))
+            self.assertAlmostEqual(d['first_peak_pct'],103.2,3)
+            self.assertAlmostEqual(d['first_reach_s'],.33242,5)
+    def test_student_lookup_boundaries(self):
+        for args in [('source-search','制动强度'),('source-page','4N:43'),('review','K4-25')]:
+            s=cli('knowledge.py',*args,'--student')
+            self.assertNotIn('零关联力',s);self.assertNotIn('也能零杆力',s)
+        self.assertIn('1.668',cli('knowledge.py','lesson','5N:39','--student'))
+        self.assertIn('2ζω₀s',cli('knowledge.py','lesson','5N:25'))
+    def test_variant_bank(self):
+        from variants import variant
+        for ch in range(1,6):
+            queries=set()
+            for seed in range(25):
+                k,t=variant(ch,seed)
+                self.assertEqual(t,variant(ch,seed)[1])
+                self.assertIn(t['card'],DATA['lessons'][t['source']]['cards'])
+                self.assertEqual(sum(s for s,_ in t['rubric']),10)
+                queries.add(t['q'])
+            self.assertGreater(len(queries),10)
+        for args in [('5','39'),('4','43')]:
+            cmd=['variants.py','--chapter',args[0],'--seed',args[1]]
+            s=cli(*cmd,'--student');t=cli(*cmd)
+            self.assertIn(s,t);self.assertNotIn('〔',s)
+            self.assertIn('〔4 分〕',t)
+    def test_variant_delivery(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cli('variants.py','--seed','26','--student','--out',tmp)
+            self.assertEqual([p.name for p in Path(tmp).iterdir()],['作业题.md'])
+            student=(Path(tmp)/'作业题.md').read_text('utf8')
+            self.assertIn('满分 50 分',student);self.assertNotIn('评分',student)
+            cli('variants.py','--seed','26','--out',tmp,fail=True)
+            self.assertFalse((Path(tmp)/'参考解与评分.md').exists())
+    def test_plots_and_samples(self):
+        import lesson_plots as lp
+        for ch in range(1,6):
+            a,fields,rows=lp.draw(ch)
+            b=lp.draw(ch,True)[0]
+            self.assertNotEqual(a,b)
+            self.assertTrue(all(len(p)==len(fields) and all(map(math.isfinite,p)) for p in rows))
+            self.assertFalse(ET.fromstring(b).findall('.//{*}polyline'))
+            if ch>1:self.assertTrue(ET.fromstring(a).findall('.//{*}polyline'))
+            if ch==2:self.assertAlmostEqual(rows[400][1],2)
+            if ch==3:self.assertAlmostEqual(min(rows,key=lambda x:x[2])[0],44.08137,5)
+            if ch==4:self.assertEqual(rows[48][1],0)
+            if ch==5:self.assertAlmostEqual(max(r[1] for r in rows),103.2,3)
+        with tempfile.TemporaryDirectory() as tmp:
+            student=lp.write(Path(tmp),lp.TOPICS,True)
+            self.assertEqual(len(student),5)
+            self.assertTrue(all(p.name.endswith('-blank.svg') for p in student))
+            with self.assertRaises(ValueError):lp.write(Path(tmp),lp.TOPICS,False)
 
 if __name__=='__main__':unittest.main(verbosity=2)

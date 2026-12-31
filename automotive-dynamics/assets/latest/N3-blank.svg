@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+<title>同一里程，慢开一定省电吗？</title><desc>平路匀速。滚阻 150 N，CdA 为 0.60 m²，总效率 0.90。电池侧附件取 0 与 1.5 kW。</desc>
+<rect width="1000" height="620" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="44" y="34" width="6" height="32" rx="3" fill="#00756e"/>
+<text x="66.00" y="61.00" text-anchor="start" font-weight="700" font-size="29" fill="#14354b">同一里程，慢开一定省电吗？</text>
+<text x="954.00" y="58.00" text-anchor="end" font-weight="700" font-size="19" fill="#00756e">3N · 49   /   补图</text>
+<text x="46.00" y="103.00" text-anchor="start" font-weight="400" font-size="19" fill="#486476">平路匀速。滚阻 150 N，CdA 为 0.60 m²，总效率 0.90。电池侧附件取 0 与 1.5 kW。</text>
+<text x="48.00" y="149.00" text-anchor="start" font-weight="700" font-size="18" fill="#14354b">电池侧电耗 / (Wh/km)</text>
+<line x1="100.00" y1="184.00" x2="100.00" y2="466.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="100.00" y="493.00" text-anchor="middle" font-weight="400" font-size="16" fill="#486476">10</text>
+<line x1="204.00" y1="184.00" x2="204.00" y2="466.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="204.00" y="493.00" text-anchor="middle" font-weight="400" font-size="16" fill="#486476">20</text>
+<line x1="308.00" y1="184.00" x2="308.00" y2="466.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="308.00" y="493.00" text-anchor="middle" font-weight="400" font-size="16" fill="#486476">30</text>
+<line x1="412.00" y1="184.00" x2="412.00" y2="466.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="412.00" y="493.00" text-anchor="middle" font-weight="400" font-size="16" fill="#486476">40</text>
+<line x1="516.00" y1="184.00" x2="516.00" y2="466.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="516.00" y="493.00" text-anchor="middle" font-weight="400" font-size="16" fill="#486476">50</text>
+<line x1="620.00" y1="184.00" x2="620.00" y2="466.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="620.00" y="493.00" text-anchor="middle" font-weight="400" font-size="16" fill="#486476">60</text>
+<line x1="724.00" y1="184.00" x2="724.00" y2="466.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="724.00" y="493.00" text-anchor="middle" font-weight="400" font-size="16" fill="#486476">70</text>
+<line x1="828.00" y1="184.00" x2="828.00" y2="466.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="828.00" y="493.00" text-anchor="middle" font-weight="400" font-size="16" fill="#486476">80</text>
+<line x1="932.00" y1="184.00" x2="932.00" y2="466.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="932.00" y="493.00" text-anchor="middle" font-weight="400" font-size="16" fill="#486476">90</text>
+<line x1="100.00" y1="466.00" x2="932.00" y2="466.00" stroke="#14354b" stroke-width="1.5"/>
+<text x="82.00" y="472.00" text-anchor="end" font-weight="400" font-size="16" fill="#486476">0</text>
+<line x1="100.00" y1="409.60" x2="932.00" y2="409.60" stroke="#d6e3eb" stroke-width="1"/>
+<text x="82.00" y="415.60" text-anchor="end" font-weight="400" font-size="16" fill="#486476">45</text>
+<line x1="100.00" y1="353.20" x2="932.00" y2="353.20" stroke="#d6e3eb" stroke-width="1"/>
+<text x="82.00" y="359.20" text-anchor="end" font-weight="400" font-size="16" fill="#486476">90</text>
+<line x1="100.00" y1="296.80" x2="932.00" y2="296.80" stroke="#d6e3eb" stroke-width="1"/>
+<text x="82.00" y="302.80" text-anchor="end" font-weight="400" font-size="16" fill="#486476">135</text>
+<line x1="100.00" y1="240.40" x2="932.00" y2="240.40" stroke="#d6e3eb" stroke-width="1"/>
+<text x="82.00" y="246.40" text-anchor="end" font-weight="400" font-size="16" fill="#486476">180</text>
+<line x1="100.00" y1="184.00" x2="932.00" y2="184.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="82.00" y="190.00" text-anchor="end" font-weight="400" font-size="16" fill="#486476">225</text>
+<line x1="100.00" y1="184.00" x2="100.00" y2="466.00" stroke="#14354b" stroke-width="1.5"/>
+<text x="516.00" y="527.00" text-anchor="middle" font-weight="400" font-size="18" fill="#14354b">车速 / (km/h)</text>
+<rect x="44" y="551" width="912" height="48" rx="8" fill="#ecf5f7"/>
+<text x="63.00" y="582.00" text-anchor="start" font-weight="400" font-size="18" fill="#14354b">分别作出两种工况的电耗曲线，比较 15 与 45 km/h，并标出可行区间内的最低点。</text>
+</g></svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+<title>首次到达、首峰与稳态</title><desc>前轮转角阶跃 0.02 rad，车速 20 m/s。以稳态横摆角速度为 100%，零初态。</desc>
+<rect width="1000" height="620" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="44" y="34" width="6" height="32" rx="3" fill="#00756e"/>
+<text x="66.00" y="61.00" text-anchor="start" font-weight="700" font-size="29" fill="#14354b">首次到达、首峰与稳态</text>
+<text x="954.00" y="58.00" text-anchor="end" font-weight="700" font-size="19" fill="#00756e">5N · 32–33   /   补图</text>
+<text x="46.00" y="103.00" text-anchor="start" font-weight="400" font-size="19" fill="#486476">前轮转角阶跃 0.02 rad，车速 20 m/s。以稳态横摆角速度为 100%，零初态。</text>
+<text x="48.00" y="149.00" text-anchor="start" font-weight="700" font-size="18" fill="#14354b">横摆角速度 / 稳态值  (%)</text>
+<line x1="100.00" y1="184.00" x2="100.00" y2="466.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="100.00" y="493.00" text-anchor="middle" font-weight="400" font-size="16" fill="#486476">0</text>
+<line x1="238.67" y1="184.00" x2="238.67" y2="466.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="238.67" y="493.00" text-anchor="middle" font-weight="400" font-size="16" fill="#486476">0.2</text>
+<line x1="377.33" y1="184.00" x2="377.33" y2="466.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="377.33" y="493.00" text-anchor="middle" font-weight="400" font-size="16" fill="#486476">0.4</text>
+<line x1="516.00" y1="184.00" x2="516.00" y2="466.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="516.00" y="493.00" text-anchor="middle" font-weight="400" font-size="16" fill="#486476">0.6</text>
+<line x1="654.67" y1="184.00" x2="654.67" y2="466.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="654.67" y="493.00" text-anchor="middle" font-weight="400" font-size="16" fill="#486476">0.8</text>
+<line x1="793.33" y1="184.00" x2="793.33" y2="466.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="793.33" y="493.00" text-anchor="middle" font-weight="400" font-size="16" fill="#486476">1</text>
+<line x1="932.00" y1="184.00" x2="932.00" y2="466.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="932.00" y="493.00" text-anchor="middle" font-weight="400" font-size="16" fill="#486476">1.2</text>
+<line x1="100.00" y1="466.00" x2="932.00" y2="466.00" stroke="#14354b" stroke-width="1.5"/>
+<text x="82.00" y="472.00" text-anchor="end" font-weight="400" font-size="16" fill="#486476">0</text>
+<line x1="100.00" y1="419.00" x2="932.00" y2="419.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="82.00" y="425.00" text-anchor="end" font-weight="400" font-size="16" fill="#486476">20</text>
+<line x1="100.00" y1="372.00" x2="932.00" y2="372.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="82.00" y="378.00" text-anchor="end" font-weight="400" font-size="16" fill="#486476">40</text>
+<line x1="100.00" y1="325.00" x2="932.00" y2="325.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="82.00" y="331.00" text-anchor="end" font-weight="400" font-size="16" fill="#486476">60</text>
+<line x1="100.00" y1="278.00" x2="932.00" y2="278.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="82.00" y="284.00" text-anchor="end" font-weight="400" font-size="16" fill="#486476">80</text>
+<line x1="100.00" y1="231.00" x2="932.00" y2="231.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="82.00" y="237.00" text-anchor="end" font-weight="400" font-size="16" fill="#486476">100</text>
+<line x1="100.00" y1="184.00" x2="932.00" y2="184.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="82.00" y="190.00" text-anchor="end" font-weight="400" font-size="16" fill="#486476">120</text>
+<line x1="100.00" y1="184.00" x2="100.00" y2="466.00" stroke="#14354b" stroke-width="1.5"/>
+<text x="516.00" y="527.00" text-anchor="middle" font-weight="400" font-size="18" fill="#14354b">时间 / s</text>
+<rect x="44" y="551" width="912" height="48" rx="8" fill="#ecf5f7"/>
+<text x="63.00" y="582.00" text-anchor="start" font-weight="400" font-size="18" fill="#14354b">按 simulate.py yaw 默认参数补图，标首达和首峰。求首峰与稳态之比及相对超出量。</text>
+</g></svg>

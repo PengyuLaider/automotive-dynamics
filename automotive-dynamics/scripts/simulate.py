@@ -10,6 +10,24 @@ def step(fun,t,y,h):
     k1=fun(t,y);k2=fun(t+h/2,shift(k1,.5))
     k3=fun(t+h/2,shift(k2,.5));k4=fun(t+h,shift(k3,1))
     return [v+h*(a+2*b+2*c+d)/6 for v,a,b,c,d in zip(y,k1,k2,k3,k4)]
+def step_metrics(rows,steady):
+    """零初态。以解析稳态归一化，首达用插值，首个正向局部极大取采样点。"""
+    result=dict(first_reach_s=None,first_peak_s=None,first_peak_rad_s=None,
+                first_peak_pct=None,first_excess_pct=None)
+    if not steady:return result
+    for a,b in zip(rows,rows[1:]):
+        u=a[2]/steady;v=b[2]/steady
+        if u<1<=v:
+            result['first_reach_s']=a[0]+(b[0]-a[0])*(1-u)/(v-u)
+            break
+    for j in range(1,len(rows)-1):
+        a,b,d=rows[j-1][2]/steady,rows[j][2]/steady,rows[j+1][2]/steady
+        if b>0 and b-a>1e-12 and b-d>1e-12:
+            result.update(first_peak_s=rows[j][0],first_peak_rad_s=rows[j][2],
+                          first_peak_pct=100*b,first_excess_pct=100*max(b-1,0))
+            break
+    return result
+
 def simulate(mode,p):
     check(set(p)==set(DEFAULTS[mode]) and all(type(x) in (float,int) and math.isfinite(x) for x in p.values()),'请检查参数名及有限数值。')
     h=p['dt'];u=p['u'];end=p['time'];positive(h,end,u)
@@ -46,6 +64,7 @@ def simulate(mode,p):
     res=dict(samples=len(rows),theory=theory,abs_peak=max(abs(x[2]) for x in rows))
     if mode=='yaw':
         r=theory['r_rad_s']
+        res.update(step_metrics(rows,r))
         res.update(final_yaw=rows[-1][2],abs_error=abs(rows[-1][2]-r),overshoot_pct=100*max(0,res['abs_peak']/abs(r)-1) if r else None)
     else:
         res.update(acc_rms=math.sqrt(sum(x[2]**2 for x in rows)/len(rows)),stroke_abs_max=max(abs(x[3]) for x in rows),dynamic_abs_max=max(abs(x[4]) for x in rows),linear_contact_ok=max(x[4] for x in rows)<1)
@@ -93,6 +112,9 @@ def main():
     (a.out/'curve.svg').write_text(chart,'utf8')
     (a.out/'run.json').write_text(json.dumps(dict(mode=a.mode,params=p,results=res),ensure_ascii=False,indent=2,allow_nan=False),'utf8')
     cmd='python scripts/simulate.py '+a.mode+' --set '+' '.join(f'{k}={v}' for k,v in p.items())+' --out rerun'
+    if yaw:
+        fmt=lambda key,unit: f"{res[key]:.5g} {unit}" if res[key] is not None else '未观测或无定义'
+        desc+='\n\n按新版 5N 第 32、33 页，首次到达稳态为 '+fmt('first_reach_s','s')+'，首峰时间为 '+fmt('first_peak_s','s')+'。首峰与稳态之比为 '+fmt('first_peak_pct','%')+'，首峰相对超出量为 '+fmt('first_excess_pct','%')+'。首达按采样点间线性插值，首峰按采样点读取。'
     text=f'# {label.split("  /")[0]}\n\n{desc}\n\n![响应曲线](curve.svg)\n\n本次为线性模型数值实验，采用零初态和固定步长四阶 Runge–Kutta 法，步长 {p["dt"]} s，时长 {p["time"]} s。参数为教学输入，结果不代表实测。\n\n[采样数据](series.csv)　[参数与结果](run.json)\n\n从 Skill 根目录复算\n\n```text\n{cmd}\n```\n'
     (a.out/'实验小结.md').write_text(text,'utf8')
     print(desc)

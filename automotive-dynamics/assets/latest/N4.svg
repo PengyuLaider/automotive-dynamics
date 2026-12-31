@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+<title>全挂列车的辕杆力</title><desc>牵引车和挂车各重 80、40 kN，牵引车制动力为 40 kN。水平制动，忽略其他阻力。</desc>
+<rect width="1000" height="620" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="44" y="34" width="6" height="32" rx="3" fill="#00756e"/>
+<text x="66.00" y="61.00" text-anchor="start" font-weight="700" font-size="29" fill="#14354b">全挂列车的辕杆力</text>
+<text x="954.00" y="58.00" text-anchor="end" font-weight="700" font-size="19" fill="#00756e">4N · 43   /   解析</text>
+<text x="46.00" y="103.00" text-anchor="start" font-weight="400" font-size="19" fill="#486476">牵引车和挂车各重 80、40 kN，牵引车制动力为 40 kN。水平制动，忽略其他阻力。</text>
+<text x="48.00" y="149.00" text-anchor="start" font-weight="700" font-size="18" fill="#14354b">辕杆力 / kN，压为正</text>
+<line x1="100.00" y1="184.00" x2="100.00" y2="466.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="100.00" y="493.00" text-anchor="middle" font-weight="400" font-size="16" fill="#486476">8</text>
+<line x1="238.67" y1="184.00" x2="238.67" y2="466.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="238.67" y="493.00" text-anchor="middle" font-weight="400" font-size="16" fill="#486476">12</text>
+<line x1="377.33" y1="184.00" x2="377.33" y2="466.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="377.33" y="493.00" text-anchor="middle" font-weight="400" font-size="16" fill="#486476">16</text>
+<line x1="516.00" y1="184.00" x2="516.00" y2="466.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="516.00" y="493.00" text-anchor="middle" font-weight="400" font-size="16" fill="#486476">20</text>
+<line x1="654.67" y1="184.00" x2="654.67" y2="466.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="654.67" y="493.00" text-anchor="middle" font-weight="400" font-size="16" fill="#486476">24</text>
+<line x1="793.33" y1="184.00" x2="793.33" y2="466.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="793.33" y="493.00" text-anchor="middle" font-weight="400" font-size="16" fill="#486476">28</text>
+<line x1="932.00" y1="184.00" x2="932.00" y2="466.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="932.00" y="493.00" text-anchor="middle" font-weight="400" font-size="16" fill="#486476">32</text>
+<line x1="100.00" y1="466.00" x2="932.00" y2="466.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="82.00" y="472.00" text-anchor="end" font-weight="400" font-size="16" fill="#486476">-10</text>
+<line x1="100.00" y1="395.50" x2="932.00" y2="395.50" stroke="#d6e3eb" stroke-width="1"/>
+<text x="82.00" y="401.50" text-anchor="end" font-weight="400" font-size="16" fill="#486476">-5</text>
+<line x1="100.00" y1="325.00" x2="932.00" y2="325.00" stroke="#14354b" stroke-width="1.5"/>
+<text x="82.00" y="331.00" text-anchor="end" font-weight="400" font-size="16" fill="#486476">0</text>
+<line x1="100.00" y1="254.50" x2="932.00" y2="254.50" stroke="#d6e3eb" stroke-width="1"/>
+<text x="82.00" y="260.50" text-anchor="end" font-weight="400" font-size="16" fill="#486476">5</text>
+<line x1="100.00" y1="184.00" x2="932.00" y2="184.00" stroke="#d6e3eb" stroke-width="1"/>
+<text x="82.00" y="190.00" text-anchor="end" font-weight="400" font-size="16" fill="#486476">10</text>
+<line x1="100.00" y1="184.00" x2="100.00" y2="466.00" stroke="#14354b" stroke-width="1.5"/>
+<text x="516.00" y="527.00" text-anchor="middle" font-weight="400" font-size="18" fill="#14354b">挂车自身制动力 / kN</text>
+<polyline fill="none" stroke="#00756e" stroke-linejoin="round" stroke-width="3.5" points="100.00,212.20 108.67,214.55 117.33,216.90 126.00,219.25 134.67,221.60 143.33,223.95 152.00,226.30 160.67,228.65 169.33,231.00 178.00,233.35 186.67,235.70 195.33,238.05 204.00,240.40 212.67,242.75 221.33,245.10 230.00,247.45 238.67,249.80 247.33,252.15 256.00,254.50 264.67,256.85 273.33,259.20 282.00,261.55 290.67,263.90 299.33,266.25 308.00,268.60 316.67,270.95 325.33,273.30 334.00,275.65 342.67,278.00 351.33,280.35 360.00,282.70 368.67,285.05 377.33,287.40 386.00,289.75 394.67,292.10 403.33,294.45 412.00,296.80 420.67,299.15 429.33,301.50 438.00,303.85 446.67,306.20 455.33,308.55 464.00,310.90 472.67,313.25 481.33,315.60 490.00,317.95 498.67,320.30 507.33,322.65 516.00,325.00 524.67,327.35 533.33,329.70 542.00,332.05 550.67,334.40 559.33,336.75 568.00,339.10 576.67,341.45 585.33,343.80 594.00,346.15 602.67,348.50 611.33,350.85 620.00,353.20 628.67,355.55 637.33,357.90 646.00,360.25 654.67,362.60 663.33,364.95 672.00,367.30 680.67,369.65 689.33,372.00 698.00,374.35 706.67,376.70 715.33,379.05 724.00,381.40 732.67,383.75 741.33,386.10 750.00,388.45 758.67,390.80 767.33,393.15 776.00,395.50 784.67,397.85 793.33,400.20 802.00,402.55 810.67,404.90 819.33,407.25 828.00,409.60 836.67,411.95 845.33,414.30 854.00,416.65 862.67,419.00 871.33,421.35 880.00,423.70 888.67,426.05 897.33,428.40 906.00,430.75 914.67,433.10 923.33,435.45 932.00,437.80"/>
+<circle cx="238.67" cy="249.80" r="6" stroke="white" stroke-width="2" fill="#bd421e"/>
+<text x="250.67" y="237.80" text-anchor="start" font-weight="400" font-size="17" fill="#bd421e">受压  +5.33</text>
+<circle cx="516.00" cy="325.00" r="6" stroke="white" stroke-width="2" fill="#bd421e"/>
+<text x="528.00" y="313.00" text-anchor="start" font-weight="400" font-size="17" fill="#bd421e">零杆力</text>
+<circle cx="793.33" cy="400.20" r="6" stroke="white" stroke-width="2" fill="#bd421e"/>
+<text x="805.33" y="388.20" text-anchor="start" font-weight="400" font-size="17" fill="#bd421e">受拉  −5.33</text>
+<rect x="44" y="551" width="912" height="48" rx="8" fill="#ecf5f7"/>
+<text x="63.00" y="582.00" text-anchor="start" font-weight="400" font-size="18" fill="#14354b">两车自身制动强度相等时，挂车制动力为 20 kN。再提高挂车制动力，辕杆开始受拉。</text>
+</g></svg>

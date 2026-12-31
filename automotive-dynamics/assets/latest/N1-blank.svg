@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+<title>车头方向与地速方向</title><desc>以东为零，逆时针为正。车头方位 30°，地速方向 50°，地速 20 m/s。</desc>
+<rect width="1000" height="620" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="44" y="34" width="6" height="32" rx="3" fill="#00756e"/>
+<text x="66.00" y="61.00" text-anchor="start" font-weight="700" font-size="29" fill="#14354b">车头方向与地速方向</text>
+<text x="954.00" y="58.00" text-anchor="end" font-weight="700" font-size="19" fill="#00756e">1N · 11   /   补图</text>
+<text x="46.00" y="103.00" text-anchor="start" font-weight="400" font-size="19" fill="#486476">以东为零，逆时针为正。车头方位 30°，地速方向 50°，地速 20 m/s。</text>
+<line x1="84.00" y1="148.00" x2="84.00" y2="495.00" stroke="#14354b" stroke-width="2"/>
+<line x1="84.00" y1="495.00" x2="512.00" y2="495.00" stroke="#14354b" stroke-width="2"/>
+<text x="61.00" y="149.00" text-anchor="start" font-weight="400" font-size="17" fill="#14354b">北</text>
+<text x="497.00" y="522.00" text-anchor="start" font-weight="400" font-size="17" fill="#14354b">东</text>
+<text x="57.00" y="515.00" text-anchor="start" font-weight="400" font-size="17" fill="#14354b">O</text>
+<line x1="84.00" y1="495.00" x2="442.53" y2="288.00" stroke="#295db0" stroke-width="2" stroke-dasharray="9 5"/>
+<text x="433.53" y="276.00" text-anchor="start" font-weight="400" font-size="17" fill="#295db0">前向</text>
+<line x1="84.00" y1="495.00" x2="315.40" y2="219.22" stroke="#14354b" stroke-width="3.8"/>
+<line x1="315.40" y1="219.22" x2="312.10" y2="232.83" stroke="#14354b" stroke-width="3.8"/>
+<line x1="315.40" y1="219.22" x2="302.58" y2="224.84" stroke="#14354b" stroke-width="3.8"/>
+<text x="285.40" y="203.22" text-anchor="middle" font-weight="700" font-size="18" fill="#14354b">地速 V</text>
+<line x1="548.00" y1="161.00" x2="548.00" y2="493.00" stroke="#d6e3eb" stroke-width="2"/>
+<text x="587.00" y="212.00" text-anchor="start" font-weight="400" font-size="20" fill="#14354b">标出质心侧偏角 β。</text>
+<text x="587.00" y="267.00" text-anchor="start" font-weight="400" font-size="20" fill="#00756e">作车体前向分量 u。</text>
+<text x="587.00" y="322.00" text-anchor="start" font-weight="400" font-size="20" fill="#bd421e">作车体左向分量 v。</text>
+<text x="587.00" y="377.00" text-anchor="start" font-weight="400" font-size="20" fill="#14354b">求东向和北向速度。</text>
+<text x="587.00" y="432.00" text-anchor="start" font-weight="400" font-size="20" fill="#14354b">用速度模长核对。</text>
+<rect x="44" y="551" width="912" height="48" rx="8" fill="#ecf5f7"/>
+<text x="63.00" y="582.00" text-anchor="start" font-weight="400" font-size="18" fill="#14354b">在车体坐标中分解地速，再转回地面。两套正交坐标下的速度大小应相同。</text>
+</g></svg>

@@ -19,6 +19,17 @@ FORMULAS.update({
  'K4-17':['Kef','Tμ','F推 r效'],
  'K4-18':['Mz','B (BL − BR)','2']
 })
+FORMULAS.update({
+ 'K1-05':['tan β','v','u','　用 atan2 判象限'],
+ 'K2-17':['α₀','−Fγ','kα'], 'K2-19':['σ','ln(A₀/AN)','Δt'],
+ 'K2-22':['λ','μ Fz','2 √(X² + Y²)'],
+ 'K3-24':['η','TT nT','TP nP'],
+ 'K3-26':['Δt','ΔU','7.2',' (1/a₁ + 1/a₂)'],
+ 'K3-31':['e','Gf + CdA U²/21.15','3.6 η',' + 1000 P₀/U'],
+ 'K4-22':['s','v − r ω','v'], 'K4-25':['z','BZ + BA','GZ + GA'],
+ 'K5-16':['tan δᵢ','L','R − B/2'],
+ 'K5-20':['dδA / dx','gL','u²'], 'K5-21':['r∞','u δ','L'],
+ 'K5-27':['Ff','b m ay − M','L']})
 def get_items(ids=None,file=None,student=False):
     if file:
         user=json.loads(Path(file).read_text('utf-8-sig'))
@@ -93,10 +104,13 @@ def parts_for(items,title,teacher):
         eq=v.get('equation',FORMULAS.get(v.get('card')) if key.startswith('Q') else None)
         if eq:parts.append(('formula',eq))
         for n,t in v['rubric']:parts.append(('text',f'〔{n} 分〕{t}'))
+        if key.startswith('V'):
+            parts.append(('source','换参依据　'+v['source']+'　'+v['card']))
         if key.startswith('Q'):
             refs=[]
             for tag in v['ref'].split(','):
-                d,r=tag.split(':');refs.append(DATA['docs'][d]['name'][:-4]+' 第 '+r+' 页')
+                d,r=tag.split(':');refs.append(d+' '+DATA['docs'][d]['name'][:-4]+' 第 '+r+' 页')
+            if v.get('latest') and v['latest']!=v['ref']:refs.insert(0,'新版联读 '+v['latest'])
             parts.append(('source','参看　'+'，'.join(refs)))
     return parts
 def export(items,out,title,student=False,docx=False):
@@ -119,7 +133,7 @@ def export(items,out,title,student=False,docx=False):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     ch=p.add_mutually_exclusive_group(required=True)
-    ch.add_argument('--ids',nargs='+');ch.add_argument('--draft');ch.add_argument('--chapter',type=int,choices=range(2,8))
+    ch.add_argument('--ids',nargs='+');ch.add_argument('--draft');ch.add_argument('--chapter',type=int,choices=range(1,8))
     p.add_argument('--title',default='汽车动力学');p.add_argument('--out',required=True)
     p.add_argument('--student-only',action='store_true');p.add_argument('--docx',action='store_true')
     a=p.parse_args()
